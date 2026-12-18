@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nortier × Eco-GenX – Grondpartijen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rustig, praktisch register voor een grondbank — eenvoudige woorden, één duidelijk oordeel per partij.
+   IDEA: a pile ledger with a traffic light on every batch, like the tag on a pile in the yard.
+   PICTURE: verkeerslicht per partij + klassenbalk per stof (LN · 2×LN · Wonen · Industrie) i.p.v. ruwe verhoudingen.
+   COLOUR and TYPE: Eco-GenX teal ground bands, white sheets, green/amber/red signal colours only for status; Public Sans.
+   LAYOUT: top bar with tabs; batch list as rows with a lamp; batch page = verdict, expert advice, parameters, history, follow-up. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f5,#0f1715);--card:light-dark(#fff,#16211e);--ink:light-dark(#13201c,#e4ece9);--mute:light-dark(#5b6b66,#93a59f);
+--line:light-dark(#dde4e1,#26332f);--teal:light-dark(#2e7766,#56b39c);--tealdk:light-dark(#1d4f44,#0b2a24);
+--g:light-dark(#1f8a4c,#3fc07a);--gbg:light-dark(#e3f4e9,#123322);--a:light-dark(#b86e00,#f0a73a);--abg:light-dark(#fdf0dc,#3a2a10);
+--r:light-dark(#c0261f,#ff6b5e);--rbg:light-dark(#fbe3e1,#3d1714);--y:light-dark(#5f8a00,#b5dc4c);--ybg:light-dark(#eef6d6,#25300f);--k:light-dark(#6d1033,#ff8db5);--kbg:light-dark(#f1dbe4,#3a1022);--n:light-dark(#7a8681,#8c9a95);--nbg:light-dark(#eceeed,#222c29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--tealdk);color:#fff;padding:14px max(4vw,16px) 0}
+header h1{margin:0;font-size:20px;font-weight:800}header p{margin:2px 0 10px;color:#bfe0d7;font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto}nav a{flex:none;color:#d7ece6;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 60px}
+h2{font-size:26px;line-height:1.15;margin:4px 0 14px;text-wrap:balance}h3{font-size:18px;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.mute{color:var(--mute)}.small{font-size:13px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:90px}label{display:block;font-size:13px;color:var(--mute);font-weight:600}label>input,label>select,label>textarea{margin-top:3px}
+.form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:600}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.lamp{display:inline-block;width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+.L-green{background:var(--g)}.L-amber{background:var(--a)}.L-red{background:var(--r)}.L-grey{background:var(--n)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.P-green{background:var(--gbg);color:var(--g)}.P-amber{background:var(--abg);color:var(--a)}.P-red{background:var(--rbg);color:var(--r)}.P-grey{background:var(--nbg);color:var(--n)}.P-lime{background:var(--ybg);color:var(--y)}.P-dark{background:var(--kbg);color:var(--k)}.L-lime{background:var(--y)}.L-dark{background:var(--k)}.V-dark{background:var(--kbg);border-color:var(--k)}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-radius:14px;padding:20px;border:2px solid}
+.V-green{background:var(--gbg);border-color:var(--g)}.V-amber{background:var(--abg);border-color:var(--a)}.V-red{background:var(--rbg);border-color:var(--r)}.V-grey{background:var(--nbg);border-color:var(--n)}
+.light{display:flex;flex-direction:column;gap:7px;background:#1b2421;padding:9px;border-radius:12px}
+.light i{width:30px;height:30px;border-radius:50%;background:#3a4542;display:block}
+.light i.on-red{background:#ff4a3d;box-shadow:0 0 14px #ff4a3d}.light i.on-amber{background:#ffb21e;box-shadow:0 0 14px #ffb21e}.light i.on-green{background:#2ee07a;box-shadow:0 0 14px #2ee07a}
+@media(prefers-reduced-motion:no-preference){.blink{animation:bl 1.6s ease-in-out infinite}@keyframes bl{50%{opacity:.35}}}
+.verdict b.big{font-size:30px;line-height:1.05;display:block}
+.scale{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--gbg) 0 30%,var(--ybg) 30% 45%,var(--abg) 45% 62%,var(--rbg) 62% 85%,var(--kbg) 85%);min-width:120px}
+.scale .tick{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.scale .dot{position:absolute;top:-3px;width:18px;height:18px;border-radius:50%;margin-left:-9px;border:2px solid var(--card)}
+.blist .b{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.blist .b:hover{background:var(--nbg)}.blist .b b{font-size:17px}
+@media(max-width:600px){.blist .b{grid-template-columns:auto minmax(0,1fr)}.blist .b .hide-s{display:none}}
+tr.pr{cursor:pointer}tr.trend td{background:var(--nbg)}
+.tag{font-size:12px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--nbg);color:var(--mute);white-space:nowrap}
+.note{border-left:4px solid var(--teal);padding:10px 14px;background:var(--card);border-radius:0 8px 8px 0}
+.drop{border:2px dashed var(--teal);border-radius:12px;padding:26px;text-align:center;background:var(--card)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kpi b{font-size:28px;display:block;line-height:1.1}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:9px;display:none;z-index:9;max-width:90vw}
+details>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+th.sort{cursor:pointer;white-space:nowrap}th.sort:hover{color:var(--ink)}
+.reco{background:var(--gbg);border:2px solid var(--g);border-radius:12px;padding:14px 16px;margin:10px 0}
+.reco b.big{font-size:21px;line-height:1.2;display:block}
+.todo{background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:16px 18px;margin-top:14px}
+.todo ul{margin:8px 0 0;padding-left:20px}.todo li{margin:4px 0}
+.hbar{display:grid;grid-template-columns:minmax(90px,180px) minmax(0,1fr) 56px;gap:10px;align-items:center;margin:5px 0;font-size:14px}
+.hbar .tr{height:14px;border-radius:7px;background:var(--nbg);position:relative;overflow:hidden}.hbar .tr i{position:absolute;top:0;bottom:0;left:0;border-radius:7px}
+.prog{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) minmax(120px,210px);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prog .pill{white-space:normal}.prog .tr{height:16px;border-radius:8px;background:var(--rbg);position:relative;overflow:hidden}.prog .tr i{position:absolute;top:0;bottom:0;left:0;background:var(--g);border-radius:8px}
+@media(max-width:600px){.prog{grid-template-columns:minmax(0,1fr)}.hbar{grid-template-columns:90px minmax(0,1fr) 48px}}
+.bell{background:transparent;border:1px solid #6fa898;color:#fff;min-height:40px;padding:0 14px;font-size:14px}.bell.has{background:#ffb21e;border-color:#ffb21e;color:#1b2421}
+#modal{position:fixed;inset:0;background:rgba(10,20,18,.55);display:flex;align-items:flex-start;justify-content:center;padding:8vh 16px;z-index:20}#modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;max-width:560px;width:100%;max-height:80vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.mlist{list-style:none;padding:0;margin:0}.mlist li{padding:10px 0;border-bottom:1px solid var(--line)}
+.act{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:400}.act input{width:22px;min-height:22px;margin-top:2px;flex:none}.act.done b{text-decoration:line-through;color:var(--mute)}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.dl button{min-height:38px;font-size:14px}
+svg.spark{width:100%;height:90px;display:block}
+@media(max-width:600px){.pos{display:none}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.verdict{grid-template-columns:minmax(0,1fr)}.light{flex-direction:row;width:max-content}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="row" style="justify-content:space-between"><h1>Nortier × Eco-GenX · Register grondpartijen</h1><button id="bell" class="bell" hidden>Meldingen</button></div>
+  <p>Het oordeel per partij, het advies van Eco-GenX en de opvolging van de fytoremediatie, jaar na jaar.</p>
+  <nav id="nav">
+    <a href="#partijen" data-v="partijen">Partijen</a>
+    <a href="#upload" data-v="upload">Rapport opladen</a>
+    <a href="#opvolging" data-v="opvolging">Opvolging &amp; herinneringen</a>
+    <a href="#vergelijken" data-v="vergelijken">Partijen vergelijken</a>
+    <a href="#info" data-v="info">Normen &amp; uitleg</a>
+  </nav>
+</header>
+<main id="main"><p class="mute">Register wordt geladen…</p></main>
+<div id="toast" role="status"></div>
+<div id="modal" hidden></div>
+<script>window.STATIC_MODE=true</script>
+<script>
+{
+/* ---------- vaste gegevens ---------- */
+const PAR=[
+ {k:'Cd',n:'Cadmium',ln:.6,w:1.2,i:4.3,abc:[.4,.007,.021]},
+ {k:'Co',n:'Kobalt',ln:15,w:35,i:190,abc:[2,.28,0]},
+ {k:'Cr',n:'Chroom',ln:55,w:62,i:180,abc:[50,2,0]},
+ {k:'Cu',n:'Koper',ln:40,w:54,i:190,abc:[15,.6,.6]},
+ {k:'Hg',n:'Kwik',ln:.15,w:.83,i:4.8,abc:[.17,.0017,.0023]},
+ {k:'Pb',n:'Lood',ln:50,w:210,i:530,abc:[50,1,1]},
+ {k:'Mo',n:'Molybdeen',ln:1.5,w:88,i:190,abc:[1,0,0]},
+ {k:'Ni',n:'Nikkel',ln:35,w:39,i:100,abc:[10,1,0]},
+ {k:'Zn',n:'Zink',ln:140,w:200,i:720,abc:[50,3,1.5]},
+ {k:'As',n:'Arseen',ln:20,w:27,i:76,abc:[15,.4,.4]},
+ {k:'Ba',n:'Barium (enkel info)',ln:190,w:550,i:920,abc:[30,5,0],info:true},
+ {k:'PAH',d:'PAK',n:'PAK (som 10)',ln:1.5,w:6.8,i:40,org:'none'},
+ {k:'PCB',n:'PCB (som 7)',ln:.02,w:.04,i:.5,org:'om'},
+ {k:'OIL',d:'Olie',n:'Minerale olie C10–C40',ln:190,w:190,i:500,org:'om'},
+ {k:'PFOS',n:'PFOS',u:'µg/kg',ln:1.4,w:3,i:3,org:'none'},
+ {k:'PFOA',n:'PFOA',u:'µg/kg',ln:1.9,w:3,i:3,org:'none'},
+ {k:'PFAS',n:'Overige PFAS (hoogste)',u:'µg/kg',ln:1.4,w:3,i:3,org:'none'}];
+const lab=k=>PAR.find(p=>p.k===k)?.d||k;
+const PLANT=['Cu','Zn','As','Cd','Cr','Pb','Ni','Hg'];
+const STATUS=['Intake','Beoordeeld','Potproef','Hoop aangelegd','Opvolging','Vrijgegeven voor hergebruik','Afgekeurd / andere route'];
+const OUTCOME=['Niet gestart','Lopend','Geslaagd – LN bereikt','Deels geslaagd','Niet geslaagd','Niet nodig (al OK)'];
+const STAGES=['T0 (intake)','Jaar 1','Jaar 2','Jaar 3','Jaar 4','Jaar 5','Extra staal','Potproef'];
+const ADVICE={
+ ok:{c:'green',t:'Partij OK – hergebruik als Landbouw/Natuur (AP04)'},
+ pot:{c:'amber',t:'Potproef nodig – 2 emmers voor fyto-potproef met additieven'},
+ phyto:{c:'amber',t:'Start fytoremediatie op de hoop'},
+ monitor:{c:'amber',t:'Fytoremediatie en opvolging verderzetten'},
+ resample:{c:'grey',t:'Opnieuw bemonsteren / extra analyse nodig'},
+ other:{c:'red',t:'Niet haalbaar met fyto – andere route (bv. grondwas)'}};
+const FT={laid:'Hoop aangelegd',plant:'Aanplant / stekken',dose:'Additief gedoseerd',water:'Bevloeiing',soil:'Bodemstaal (AP04)',psample:'Plantstaal',mow:'Maaien / oogsten',obs:'Observatie'};
+const DOCK={toetsing:'Toetsingsheet',eurofins:'Eurofins-certificaat (AP04)',bdb:'BDB-certificaat (plant)',leaching:'Uitloogtest',potproef:'Potproef (Toetsingsheet)',other:'Ander document'};
+const EN={Cd:'Cadmium',Co:'Cobalt',Cr:'Chromium',Cu:'Copper',Hg:'Mercury',Pb:'Lead',Mo:'Molybdenum',Ni:'Nickel',Zn:'Zinc',As:'Arsenic',Ba:'Barium',PAH:'PAH (sum 10)',PCB:'PCB (sum 7)',OIL:'Mineral oil',PFOS:'PFOS',PFOA:'PFOA',PFAS:'Other PFAS'};
+const LBL={green:'Partij OK – Landbouw/Natuur',amber:'Klasse Wonen',red:'Klasse Industrie',dark:'Niet toepasbaar (> Industrie)',grey:'Wacht op gegevens'},SHORT={green:'OK',amber:'Wonen',red:'Industrie',dark:'Niet toep.',grey:'Wachten'};
+const PCL={green:'✓ onder LN',lime:'≤ 2× LN (mag, max. 2)',amber:'Wonen',red:'Industrie',dark:'> Industrie',grey:'n.b.'};
+const ORD={green:0,lime:1,amber:2,red:3,dark:4,grey:-1};
+
+/* ---------- toestand ---------- */
+const S={batches:[],analyses:[],docs:[],reviews:{},trials:[],followups:[],tasks:[],actions:[],cfg:{},loaded:false,stale:false,cf:{},sortK:'code',sortD:-1};
+let db=null,user=null,assets=null,sample=null,downloads=null,owner=false,canWrite=true,uid=null;
+const openRows=new Set();let pending=false;
+const blankUp=()=>({step:1,file:null,kind:'toetsing',batch:'',newVak:'',date:'',stage:'T0 (intake)',lab:'',lutum:'',om:'',ph:'',samples:[{name:'',matrix:'soil',vals:{}}],busy:false,msg:'',verified:false});
+let up=blankUp();
+
+/* ---------- hulpfuncties ---------- */
+const $=s=>document.querySelector(s);
+const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v===''||v==null)return null;const n=+String(v).replace(',','.');return isFinite(n)?n:null};
+const nl=(v,d)=>v.toLocaleString('nl-BE',{maximumFractionDigits:d,minimumFractionDigits:d});
+const fmt=v=>v==null?'–':Math.abs(v)>=100?nl(v,0):Math.abs(v)>=10?nl(v,1):Math.abs(v)>=1?nl(v,2):Math.abs(v)>=.1?nl(v,3):v.toLocaleString('nl-BE',{maximumSignificantDigits:2});
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)};
+const today=()=>new Date().toISOString().slice(0,10);
+const plusDays=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+const dtxt=d=>d?new Date(d+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short',year:'numeric'}):'datum onbekend';
+const norms=()=>{const o=S.cfg.norms||{};return PAR.map(p=>({...p,ln:o[p.k]?.ln??p.ln,w:o[p.k]?.w??p.w,i:o[p.k]?.i??p.i}))};
+const P=k=>norms().find(p=>p.k===k);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function stdz(k,m,lt,L,H){if(m==null)return null;const p=P(k);let v=lt?m*.7:m;
+ if(p.abc){if(L==null||H==null)return null;const[A,B,C]=p.abc,l=clamp(L,2,100),o=clamp(H,2,100);return v*(A+B*25+C*10)/(A+B*l+C*o)}
+ if(p.org==='om'){if(H==null)return null;return v*10/clamp(H,2,30)}return v}
+const sval=(a,k)=>{const x=a.values?.[k];if(!x)return null;if(P(k)?.info)return x.lt?null:x.m;if(x.s!=null)return x.s;return stdz(k,x.m,x.lt,a.lutum,a.om)};
+function cls(p,v){if(v==null)return'grey';if(v<=p.ln)return'green';if(v<=Math.min(2*p.ln,p.w??Infinity))return'lime';if(p.w!=null&&v<=p.w)return'amber';if(p.i==null||v<=p.i)return'red';return'dark'}
+function spos(p,v){const w=p.w??2*p.ln,i=p.i??4*p.ln,lm=Math.min(2*p.ln,w);const seg=[[0,p.ln,0,30],[p.ln,lm,30,45],[lm,w,45,62],[w,i,62,85],[i,2*i,85,100]];for(const[a,b,x,y]of seg)if(v<=b)return b>a?x+(v-a)/(b-a)*(y-x):x;return 100}
+
+function soilRounds(bid){const by={};for(const a of S.analyses.filter(a=>a.batchId===bid&&a.matrix==='soil')){const d=a.date||'0000';(by[d]=by[d]||[]).push(a)}
+ return Object.keys(by).sort().map(d=>{const arr=by[d],vals={};for(const p of PAR){const xs=arr.map(a=>sval(a,p.k)).filter(x=>x!=null);if(xs.length)vals[p.k]=xs.reduce((s,x)=>s+x,0)/xs.length}
+  return{date:d==='0000'?'':d,stage:arr[0].stage,n:arr.length,vals,verified:arr.every(a=>a.verified),calc:arr.some(a=>Object.entries(a.values||{}).some(([k,x])=>x.s==null&&P(k)&&!P(k).info)),ids:arr.map(a=>a.id)}})}
+const nm=a=>a.map(r=>r.p.n.replace(/ \(.*/,'')).join(', ');
+function autoVerdict(vals){const rows=norms().filter(p=>!p.info&&vals[p.k]!=null).map(p=>({p,v:vals[p.k],c:cls(p,vals[p.k])}));
+ if(!rows.length)return{c:'grey',t:LBL.grey,d:'Laad een Toetsingsheet of Eurofins-certificaat op.'};
+ const by=c=>rows.filter(r=>r.c===c),lime=by('lime');if(lime.length>2)lime.forEach(r=>r.c='amber');
+ const worst=rows.reduce((m,r)=>ORD[r.c]>ORD[m]?r.c:m,'green');const bad=by(worst==='lime'?'lime':worst);
+ if(worst==='green')return{c:'green',t:LBL.green,d:`Alle ${rows.length} parameters onder LN.`};
+ if(worst==='lime')return{c:'green',t:LBL.green,d:`${nm(lime)} tussen LN en 2× LN – dat mag voor max. 2 stoffen. De rest onder LN.`};
+ const extra=lime.length>2?` (${lime.length} stoffen tussen LN en 2× LN; er mogen er maar 2 zijn)`:'';
+ if(worst==='amber')return{c:'amber',t:LBL.amber,d:`${nm(bad)} in klasse Wonen${extra}.`};
+ if(worst==='red')return{c:'red',t:LBL.red,d:`${nm(bad)} in klasse Industrie. Advies van Eco-GenX nodig.`};
+ return{c:'dark',t:LBL.dark,d:`${nm(bad)} boven de waarde Industrie. Advies van Eco-GenX nodig.`}}
+function batchState(b){const r=soilRounds(b.id),last=r[r.length-1];const cur={},from={};
+ for(const x of r.slice().reverse())for(const k in x.vals)if(cur[k]==null){cur[k]=x.vals[k];from[k]=x}
+ const av=autoVerdict(cur),rv=S.reviews[b.id];const c=av.c;return{rounds:r,last,cur,from,av,rv,c}}
+
+/* ---------- potproef ---------- */
+function trialCalc(t){const tr=t.rows||[];if(tr.length<2)return null;const keys=Object.keys(tr[0].vals||{});const ctl=tr[0];const dir=t.better==='higher'?-1:1;
+ const eff=(r,k)=>ctl.vals[k]&&r.vals[k]!=null?dir*(ctl.vals[k]-r.vals[k])/ctl.vals[k]*100:null;
+ const rows=tr.slice(1).map(r=>{const e=Object.fromEntries(keys.map(k=>[k,eff(r,k)]));const xs=Object.values(e).filter(x=>x!=null);return{r,e,avg:xs.length?xs.reduce((s,x)=>s+x,0)/xs.length:0}});
+ const best=Object.fromEntries(keys.map(k=>[k,rows.slice().sort((a,b)=>(b.e[k]??-1e9)-(a.e[k]??-1e9))[0]?.r.name]));
+ return{keys,ctl,rows,rank:rows.slice().sort((a,b)=>b.avg-a.avg),best}}
+function prepostCalc(t){const reps=t.reps||[];if(!reps.length)return null;const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+ const dur=+t.years||1,hor=+t.horizon||5;
+ const yrs=(from,to,ra)=>from<=to?0:ra>0?Math.log(to/from)/Math.log(1-ra):Infinity;
+ const rows=norms().filter(p=>!p.info).map(p=>{const k=p.k;const per=reps.map(r=>{const a=r.pre?.[k],b=r.post?.[k];if(!a||!b||a.m==null||b.m==null||!a.m)return null;
+   return{rep:r.name,pre:a.m,post:b.m,pct:(a.m-b.m)/a.m*100,preS:a.s??stdz(k,a.m,a.lt,t.lutum,t.om),postS:b.s??stdz(k,b.m,b.lt,t.lutum,t.om)}}).filter(Boolean);
+  if(!per.length)return{k,p,missing:true};
+  const vals=per.flatMap(x=>[x.pre,x.post]);const flat=vals.every(v=>v===vals[0]);
+  const mean=avg(per.map(x=>x.pct)),postS=avg(per.map(x=>x.postS).filter(x=>x!=null)),preS=avg(per.map(x=>x.preS).filter(x=>x!=null));
+  const allDown=per.every(x=>x.pct>=10),allUp=per.every(x=>x.pct<=-10);
+  const verdict=flat?'zelfde waarde in alle stalen – waarschijnlijk niet opnieuw gemeten':allDown?'daalt in alle herhalingen':allUp?'stijgt in alle herhalingen':Math.abs(mean)<5&&per.every(x=>Math.abs(x.pct)<10)?'geen duidelijk verschil':'onduidelijk – herhalingen verschillen';
+  const ra=flat?null:1-Math.pow(Math.max(0,1-mean/100),1/dur);const cap=Math.min(2*p.ln,p.w??Infinity);
+  const yLN=flat?null:yrs(postS,p.ln,ra),y2=flat?null:yrs(postS,cap,ra);
+  let feas;if(postS<=p.ln)feas={c:'green',t:'LN bereikt'};else if(flat)feas={c:'grey',t:'niet opnieuw gemeten'};else if(!(ra>0))feas={c:'red',t:'niet haalbaar – geen daling'};
+  else if(yLN<=hor)feas={c:allDown?'green':'lime',t:allDown?'haalbaar':'haalbaar? – herhalingen verschillen'};else if(y2<=hor)feas={c:'lime',t:'2× LN haalbaar, LN niet'};else if(yLN<=2*hor)feas={c:'amber',t:'lang – twijfelachtig'};else feas={c:'red',t:'niet haalbaar'};
+  return{k,p,per,mean,preS,postS,pc:cls(p,preS),c:cls(p,postS),need:postS>p.ln?(postS-p.ln)/postS*100:0,ok:postS<=p.ln,verdict,flat,clear:allDown,ra,yLN,y2,cap,feas}});
+ /* partij: max. 2 stoffen mogen tussen LN en 2× LN blijven */
+ const act=rows.filter(r=>!r.missing);let batchY=null,unknown=act.filter(r=>r.flat&&r.postS>r.p.ln).map(r=>r.p);
+ if(act.length){const cand=[[]];act.forEach((r,i)=>{cand.push([i]);act.forEach((q,j)=>{if(j>i)cand.push([i,j])})});
+  batchY=Math.min(...cand.map(E=>Math.max(0,...act.map((r,i)=>{if(r.flat)return 0;return E.includes(i)?r.y2:r.yLN}))))}
+ return{reps,rows,dur,hor,batchY,unknown}}
+const fy=y=>y==null?'?':y===0?'0':!isFinite(y)?'∞':y>50?'> 50':y<1?'< 1':nl(y,y<20?1:0);
+const recoOf=bid=>S.trials.filter(t=>t.batchId===bid&&t.reco&&t.reco.product).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+
+/* ---------- voortgang naar doel ---------- */
+function progress(bid){const r=soilRounds(bid);if(!r.length)return[];const t0=r[0];const out=[];
+ for(const p of norms()){if(p.info)continue;const v0=t0.vals[p.k];if(v0==null||v0<=p.ln)continue;
+  const pts=r.filter(x=>x.vals[p.k]!=null).map(x=>({d:x.date,st:x.stage,v:x.vals[p.k]}));const last=pts[pts.length-1];
+  const prog=pts.length>1?(v0-last.v)/(v0-p.ln):null;let eta=null;
+  if(pts.length>1&&pts.every(x=>x.d)){const ts=pts.map(x=>(new Date(x.d)-new Date(pts[0].d))/3.156e10);const n=ts.length,mt=ts.reduce((a,b)=>a+b)/n,mv=pts.reduce((a,b)=>a+b.v,0)/n;
+   const sl=ts.reduce((s,t,i)=>s+(t-mt)*(pts[i].v-mv),0)/ts.reduce((s,t)=>s+(t-mt)**2,0);
+   if(last.v<=p.ln)eta='bereikt';else if(sl<0){const yrs=(p.ln-(mv-sl*mt))/sl;const y=new Date(pts[0].d).getFullYear()+yrs;eta=yrs>30?'meer dan 30 jaar':'± '+Math.ceil(y)}else eta='geen daling'}
+  out.push({p,v0,last,pts,prog,eta})}
+ return out}
+
+/* ---------- data ---------- */
+const COLS=['batches','analyses','docs','trials','followups','tasks','actions'];
+async function boot(){if(window.STATIC_MODE)return staticBoot();
+ [db,user,assets,sample,downloads]=await Promise.all(['db','user','assets','sample','downloads'].map(n=>claude.use(n).catch(()=>null)));
+ if(user){owner=(await user.isOwner().catch(()=>false))||false;uid=await user.id().catch(()=>null);const cw=await user.can('data.write').catch(()=>null);if(cw===false)canWrite=false}
+ if(!db){$('#main').innerHTML='<div class="card"><b>Het register kan niet geopend worden.</b><p class="mute">Meld u aan bij Claude om de gedeelde gegevens te zien.</p></div>';return}
+ const timer=setTimeout(()=>{S.stale=true;render()},10000);
+ let got=0;const done=()=>{if(++got>=COLS.length+2){S.loaded=true;clearTimeout(timer);S.stale=false}};
+ for(const c of COLS)db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));if(!S[c+'_']){S[c+'_']=1;done()}schedule()},e=>{done();toast('Fout bij laden: '+e.code)});
+ db.collection('reviews').onSnapshot(s=>{S.reviews={};s.docs.forEach(d=>S.reviews[d.id]=d.data());if(!S.r_){S.r_=1;done()}schedule()},()=>done());
+ if(uid)db.doc(`data/users/${uid}/state`).onSnapshot(d=>{S.seen=d.exists?d.data().seen:null;S.seenL=true;schedule()},()=>{S.seenL=true});else S.seenL=true;
+ db.collection('config').onSnapshot(s=>{const d=s.docs.find(d=>d.id==='main');S.cfg=d?d.data():{};if(!S.c_){S.c_=1;done()}schedule()},()=>done());
+}
+function schedule(){const a=document.activeElement;if(a&&a.closest&&a.closest('main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pending=true;return}render()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending){const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){pending=false;render()}}},120));
+async function put(col,id,data){try{await db.collection(col).doc(id).set(data);return true}catch(e){toast(e.code==='invalid_argument'?'U hebt geen rechten om dit te bewaren.':'Kon niet bewaren ('+e.code+')');return false}}
+async function del(col,id){try{await db.collection(col).doc(id).delete();return true}catch(e){toast('Kon niet verwijderen');return false}}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function nextCode(year){const yy=String(year||new Date().getFullYear()).slice(2);const n=S.batches.map(b=>b.id).filter(i=>i.startsWith('GBZ-'+yy+'-')).map(i=>+i.split('-')[2]).filter(x=>x);return`GBZ-${yy}-${String((n.length?Math.max(...n):0)+1).padStart(3,'0')}`}
+
+/* ---------- navigatie ---------- */
+const view=()=>location.hash.slice(1)||'partijen';
+window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+function render(){const v=view();document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v.startsWith('b-')&&a.dataset.v==='partijen')));
+ if(!S.loaded&&!S.stale)return;
+ const stale=S.stale&&!S.loaded?'<div class="note small" style="margin-bottom:12px">De gegevens zijn nog niet bereikbaar – wat u ziet is misschien onvolledig.</div>':'';
+ $('#main').innerHTML=stale+(v.startsWith('b-')?vBatch(v.slice(2)):v==='upload'?vUpload():v==='opvolging'?vAgenda():v==='vergelijken'?vCompare():v==='info'?vInfo():vList());
+ if(v.startsWith('b-'))drawSparks();updateBell();if(S.loaded&&S.seenL&&!S.popped){S.popped=true;showModal(false)}}
+
+/* ---------- Excel schrijven (zonder externe bibliotheek, A4 staand) ---------- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zipStore(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ for(const[name,txt]of files){const data=enc.encode(txt),nm=enc.encode(name),crc=crc32(data);
+  const lh=[...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0)];
+  parts.push(new Uint8Array(lh),nm,data);
+  cd.push([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)],nm);
+  off+=lh.length+nm.length+data.length}
+ let cdl=0;const cdp=cd.map(x=>{const a=x instanceof Uint8Array?x:new Uint8Array(x);cdl+=a.length;return a});
+ const end=new Uint8Array([...u32(0x06054b50),0,0,0,0,...u16(files.length),...u16(files.length),...u32(cdl),...u32(off),0,0]);
+ const all=[...parts,...cdp,end],out=new Uint8Array(all.reduce((s,a)=>s+a.length,0));let p=0;for(const a of all){out.set(a,p);p+=a.length}return out}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+/* stijlen: 0 normaal,1 kop,2 titel,3 wrap,4 getal,5 groen,6 geelgroen,7 oranje,8 rood,9 donkerrood,10 vet,11 grijs klein */
+const XS={green:5,lime:6,amber:7,red:8,dark:9,grey:0};
+function xlsxBuild(sheets){const col=i=>{let s='';i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+ const sheetXml=sh=>{const rows=sh.rows.map((r,ri)=>`<row r="${ri+1}">${r.map((c,ci)=>{if(c==null||c==='')return'';const o=typeof c==='object'&&!(c instanceof Date)?c:{v:c};if(o.v==null||o.v==='')return o.s?`<c r="${col(ci)}${ri+1}" s="${o.s}"/>`:'';
+   const ref=col(ci)+(ri+1),s=o.s?` s="${o.s}"`:'';return typeof o.v==='number'&&isFinite(o.v)?`<c r="${ref}"${s}><v>${o.v}</v></c>`:`<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`}).join('')}</row>`).join('');
+  const cols=sh.cols?`<cols>${sh.cols.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:'';
+  const merges=sh.merges?.length?`<mergeCells count="${sh.merges.length}">${sh.merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:'';
+  return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols}<sheetData>${rows}</sheetData>${merges}<printOptions horizontalCentered="1"/><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="portrait" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;L${xe(sh.footer||'Eco-GenX')}&amp;RPagina &amp;P van &amp;N</oddFooter></headerFooter></worksheet>`};
+ const fill=h=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${h}"/><bgColor indexed="64"/></patternFill></fill>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="0.0##"/><numFmt numFmtId="165" formatCode="yyyy-mm-dd"/></numFmts>
+<fonts count="5"><font><sz val="10"/><name val="Arial"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF1D4F44"/><name val="Arial"/></font><font><b/><sz val="10"/><name val="Arial"/></font><font><i/><sz val="9"/><color rgb="FF5B6B66"/><name val="Arial"/></font></fonts>
+<fills count="8"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('2E7766')}${fill('E3F4E9')}${fill('EEF6D6')}${fill('FDF0DC')}${fill('FBE3E1')}${fill('F1DBE4')}</fills>
+<borders count="2"><border/><border><bottom style="thin"><color rgb="FFDDE4E1"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs>
+<cellXfs count="13"><xf/><xf fontId="1" fillId="2" applyFont="1" applyFill="1"><alignment vertical="center" wrapText="1"/></xf><xf fontId="2" applyFont="1"/><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf numFmtId="164" borderId="1" applyNumberFormat="1" applyBorder="1"><alignment vertical="top"/></xf>
+<xf fillId="3" borderId="1" fontId="3" applyFill="1" applyFont="1"><alignment vertical="top" wrapText="1"/></xf><xf fillId="4" borderId="1" fontId="3" applyFill="1" applyFont="1"><alignment vertical="top" wrapText="1"/></xf><xf fillId="5" borderId="1" fontId="3" applyFill="1" applyFont="1"><alignment vertical="top" wrapText="1"/></xf><xf fillId="6" borderId="1" fontId="3" applyFill="1" applyFont="1"><alignment vertical="top" wrapText="1"/></xf><xf fillId="7" borderId="1" fontId="3" applyFill="1" applyFont="1"><alignment vertical="top" wrapText="1"/></xf>
+<xf fontId="3" applyFont="1"><alignment vertical="top" wrapText="1"/></xf><xf fontId="4" applyFont="1"><alignment wrapText="1"/></xf><xf numFmtId="165" applyNumberFormat="1"/></cellXfs></styleSheet>`;
+ const names=[];const files=[['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+ ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>{let n=String(s.name).replace(/[\\\/\?\*\[\]:]/g,'-').slice(0,31);while(names.includes(n))n=n.slice(0,29)+'_'+i;names.push(n);return`<sheet name="${xe(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`}).join('')}</sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',styles],...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s)])];
+ return zipStore(files)}
+
+/* ---------- Excel lezen (potproef-sjabloon) ---------- */
+async function xlsxRead(buf){const b=new Uint8Array(buf),dv=new DataView(buf);let e=b.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('Geen geldig Excel-bestand');
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const ent={};const dec=new TextDecoder();
+ for(let i=0;i<n;i++){const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+  ent[dec.decode(b.subarray(p+46,p+46+nl))]={meth,cs,lo};p+=46+nl+xl+cl}
+ const get=async name=>{const x=ent[name];if(!x)return null;const ln=dv.getUint16(x.lo+26,true),le=dv.getUint16(x.lo+28,true),st=x.lo+30+ln+le,raw=b.subarray(st,st+x.cs);
+  if(x.meth===0)return dec.decode(raw);const ds=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text()};
+ const P=new DOMParser(),X=s=>P.parseFromString(s,'application/xml');
+ const wb=X(await get('xl/workbook.xml')),rels=X(await get('xl/_rels/workbook.xml.rels')||'<r/>');
+ const sst=await get('xl/sharedStrings.xml');const ss=sst?[...X(sst).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+ const sheets=[];for(const s of wb.getElementsByTagName('sheet')){const rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  const rel=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);let tg=rel?.getAttribute('Target')||'';tg=tg.startsWith('/')?tg.slice(1):'xl/'+tg.replace(/^\.\//,'');
+  const sx=await get(tg);if(!sx)continue;const grid=[];
+  for(const c of X(sx).getElementsByTagName('c')){const r=c.getAttribute('r'),m=r.match(/([A-Z]+)(\d+)/);let ci=0;for(const ch of m[1])ci=ci*26+ch.charCodeAt(0)-64;const ri=+m[2]-1;
+   const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent;let val=null;
+   if(t==='s')val=ss[+v];else if(t==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(t==='str')val=v;else if(t==='b')val=v==='1';else if(v!=null)val=+v;
+   (grid[ri]=grid[ri]||[])[ci-1]=val}
+  sheets.push({name:s.getAttribute('name'),grid})}
+ return sheets}
+const serialDate=v=>typeof v==='number'&&v>20000&&v<80000?new Date(Date.UTC(1899,11,30)+v*864e5).toISOString().slice(0,10):String(v??'').trim();
+
+/* ---------- potproef-sjabloon ---------- */
+function potTemplate(){return xlsxBuild([{name:'Potproef',cols:[24,22,20,11,9,9,9,9,9,9,9,9],footer:'Eco-GenX potproef-sjabloon',rows:[
+ [{v:'Potproef – sjabloon Eco-GenX',s:2}],
+ [{v:'1. Vul kolom B in (naam, partij, datum, gemeten in, beter is lager of hoger).',s:11}],[{v:'2. Eén rij per emmer of pot. Herhalingen krijgen dezelfde naam: de app neemt het gemiddelde. De eerste behandeling is de controle.',s:11}],[{v:'3. Stofkolommen mag u schrappen of toevoegen: Cr, Cu, Pb, Zn, Ni, Cd, Co, As, Hg, Mo, PAK, PCB, Olie.',s:11}],
+ [],[{v:'Naam proef',s:10},{v:'Potproef 2026 – additieven',s:3}],[{v:'Partij (code)',s:10},{v:'GBZ-26-004',s:3}],[{v:'Datum (JJJJ-MM-DD)',s:10},{v:'2026-06-15',s:3}],[{v:'Gemeten in',s:10},{v:'bodem, mg/kg ds',s:3}],[{v:'Beter is (lager / hoger)',s:10},{v:'lager',s:3}],[],
+ ['Behandeling','Product','Dosis','Herhaling','Cr','Cu','Pb','Zn','Ni','PAK','Olie'].map(v=>({v,s:1})),
+ ['Controle','–','–',1],['Controle','–','–',2],['3 % ZEO','zeoliet','3 % (30 kg/ton)',1],['3 % ZEO','zeoliet','3 % (30 kg/ton)',2]].map(r=>r)}])}
+function parsePot(sheets){const sh=sheets[0];if(!sh)throw new Error('Leeg bestand');const g=sh.grid;
+ const meta={};let hr=-1;for(let i=0;i<g.length;i++){const r=g[i]||[];const a=String(r[0]??'').trim().toLowerCase();if(a==='behandeling'){hr=i;break}if(a)meta[a]=r[1]}
+ if(hr<0)throw new Error('Geen kolom “Behandeling” gevonden');const head=(g[hr]||[]).map(x=>String(x??'').trim());
+ const ix=n=>head.findIndex(x=>x.toLowerCase()===n);const iP=ix('product'),iD=ix('dosis'),iR=ix('herhaling');
+ const pk=head.map((x,i)=>i>0&&![iP,iD,iR].includes(i)&&x?i:-1).filter(i=>i>0);const MAP={PAK:'PAH',Olie:'OIL',olie:'OIL',pak:'PAH'};
+ const by=new Map();for(const r of g.slice(hr+1)){if(!r||!String(r[0]??'').trim())continue;const n=String(r[0]).trim();if(!by.has(n))by.set(n,{name:n,product:iP>0?String(r[iP]??''):'',dose:iD>0?String(r[iD]??''):'',reps:[]});by.get(n).reps.push(r)}
+ const rows=[...by.values()].map(t=>({name:t.name,product:t.product,dose:t.dose,n:t.reps.length,vals:Object.fromEntries(pk.map(i=>{const xs=t.reps.map(r=>num(r[i])).filter(x=>x!=null);return[MAP[head[i]]||head[i],xs.length?xs.reduce((s,x)=>s+x,0)/xs.length:null]}))}));
+ if(rows.length<2)throw new Error('Minstens een controle en één behandeling nodig');
+ const mv=k=>{const e=Object.entries(meta).find(([a])=>a.startsWith(k));return e?e[1]:''};
+ return{name:String(mv('naam')||'Potproef'),batch:String(mv('partij')||'').trim(),date:serialDate(mv('datum')),medium:String(mv('gemeten')||''),better:/hoger/i.test(String(mv('beter')))?'higher':'lower',rows}}
+
+/* ---------- rapport per partij: gegevens ---------- */
+function reportData(id){const b=S.batches.find(x=>x.id===id),st=batchState(b),rv=st.rv,showRv=rv&&(owner||rv.published!==false);
+ const N=norms().filter(p=>st.cur[p.k]!=null);const trials=S.trials.filter(t=>t.batchId===id);
+ return{b,st,rv:showRv?rv:null,N,prog:progress(id),trials,plant:S.analyses.filter(a=>a.batchId===id&&a.matrix==='plant').sort((a,c)=>(a.date||'').localeCompare(c.date||'')),
+  leach:S.analyses.filter(a=>a.batchId===id&&a.matrix==='leaching'),fu:S.followups.filter(f=>f.batchId===id).sort((a,c)=>(a.date||'').localeCompare(c.date||'')),
+  acts:S.actions.filter(a=>a.batchId===id).sort((a,c)=>(a.created||'').localeCompare(c.created||'')),reco:recoOf(id)}}
+function batchXlsx(id){const R=reportData(id),{b,st}=R,foot=`Eco-GenX · ${b.id} · ${dtxt(today())}`;
+ const kv=(k,v)=>[{v:k,s:10},{v:v??'',s:3}];const T=(t)=>[{v:t,s:2}];const hd=a=>a.map(v=>({v,s:1}));const n=v=>({v:v==null?'':+(+v).toPrecision(4),s:4});
+ const s1=[T(`Rapport grondpartij ${b.id} – ${b.vak||''}`),[{v:`Opgemaakt ${dtxt(today())} uit het register Nortier × Eco-GenX`,s:11}],[],
+  kv('Partij',b.id),kv('Vak',b.vak),kv('Oude namen',(b.legacy||[]).join(', ')),kv('Labo-/projectnr.',b.labRef),kv('Intake (T0)',dtxt(b.intake)),kv('Herkomst',b.origin),kv('Bodemtype',b.soilType),kv('Volume (m³)',b.volume),kv('Massa (ton ds)',b.mass),kv('Status',b.status),kv('Uitkomst fyto',b.outcome),[],
+  T('Oordeel'),[{v:'Klasse',s:10},{v:st.av.t,s:XS[st.c]||3}],kv('Toelichting',st.av.d),[],T('Beoordeling Eco-GenX'),
+  ...(R.rv?[kv('Beslissing',ADVICE[R.rv.status]?.t),kv('Datum / door',[R.rv.date?dtxt(R.rv.date):'',R.rv.by].filter(Boolean).join(' · ')),kv('Advies',R.rv.advice)]:[kv('','Nog niet beoordeeld')]),
+  ...(R.reco?[[],T('Behandeladvies'),kv('Product',R.reco.reco.product),kv('Dosis',R.reco.reco.dose),kv('Toedienen',R.reco.reco.method),kv('Toelichting',R.reco.reco.note)]:[])];
+ const s2=[T('Parameters (gestandaardiseerd, mg/kg ds)'),[],hd(['Stof','Waarde','× LN','LN','Wonen','Industrie','Klasse','Uit staal']),...R.N.map(p=>{const v=st.cur[p.k],c=p.info?'grey':cls(p,v);return[{v:p.n,s:3},n(v),n(p.info?null:v/p.ln),n(p.ln),n(p.w),n(p.i),{v:p.info?'info':PCL[c],s:XS[c]||3},{v:`${st.from[p.k].stage||''} ${st.from[p.k].date||''}`,s:3}]})];
+ const rounds=st.rounds;const s3=[T('Voortgang naar het doel (LN)'),[],hd(['Stof',...rounds.map(r=>`${r.stage||''}\n${r.date||''}`),'Doel LN','% afgelegd','LN verwacht']),
+  ...R.prog.map(g=>[{v:g.p.n,s:3},...rounds.map(r=>n(r.vals[g.p.k])),n(g.p.ln),{v:g.prog==null?'enkel T0':g.prog<=0?'geen daling':Math.round(g.prog*100)+'%',s:3},{v:g.eta||'',s:3}]),[],[{v:'Verwacht jaar = rechte lijn door de metingen; ruwe schatting.',s:11}]];
+ const s4=[T('Potproeven'),[]];for(const t of R.trials){if(t.design==='prepost'){const c=prepostCalc(t);if(!c)continue;const pp=v=>Math.round(v);
+  s4.push([{v:t.name,s:10},{v:`start → einde · ${c.reps.length} herhalingen · duur ${c.dur} jaar · haalbaar als binnen ${c.hor} jaar · ${t.medium||''}`,s:11}],
+  [{v:'Partij OK na',s:10},{v:c.batchY==null?'':!isFinite(c.batchY)?'niet haalbaar bij dit tempo':`± ${fy(c.batchY)} jaar`,s:3}],
+  hd(['Stof','Start proef (gest.)','Klasse start','Na proef (gest.)','Klasse na',...c.reps.map(r=>'% daling '+r.name),'% daling gem.','% daling / jaar','Jaren tot 2× LN','Jaren tot LN','Haalbaar?','Oordeel proef']),
+  ...c.rows.map(r=>r.missing?[{v:r.p.n,s:3},'','','','',...c.reps.map(()=>''),'','','','',{v:'niet gemeten',s:11},'']:
+   [{v:r.p.n,s:3},n(r.preS),{v:PCL[r.pc],s:XS[r.pc]||3},n(r.postS),{v:PCL[r.c],s:XS[r.c]||3},...c.reps.map(rp=>{const x=r.per.find(q=>q.rep===rp.name);return n(x?pp(x.pct):null)}),{v:pp(r.mean),s:r.clear?5:4},{v:r.flat||r.ok||!(r.ra>0)?'':Math.round(r.ra*100),s:4},{v:r.postS<=r.cap?0:r.flat?'?':isFinite(r.y2)?+r.y2.toFixed(1):'geen daling',s:4},{v:r.ok?0:r.flat?'?':isFinite(r.yLN)?+r.yLN.toFixed(1):'geen daling',s:4},{v:r.feas.t,s:XS[r.feas.c]||3},{v:r.verdict,s:3}]),
+  ...(t.reco?.note||t.reco?.product?[[{v:'Conclusie',s:10},{v:[t.reco.product&&`Voeg ${t.reco.product} toe – dosis ${t.reco.dose||''}`,t.reco.method,t.reco.note].filter(Boolean).join('. '),s:5}]]:[]),[]);continue}
+  const c=trialCalc(t);if(!c)continue;s4.push([{v:t.name,s:10},{v:`${t.date?dtxt(t.date)+' · ':''}${t.medium||''} · beter = ${t.better==='higher'?'hoger':'lager'}`,s:11}],hd(['Behandeling',...c.keys.map(lab),'Gem. effect']),
+  [{v:c.ctl.name+' (controle)',s:3},...c.keys.map(k=>n(c.ctl.vals[k])),{v:'–',s:3}],...c.rank.map(x=>[{v:x.r.name+(x===c.rank[0]?' (beste)':''),s:x===c.rank[0]?5:3},...c.keys.map(k=>n(x.r.vals[k])),{v:(x.avg>0?'+':'')+Math.round(x.avg)+'%',s:3}]),
+  ...(t.reco?.product?[[{v:'Advies',s:10},{v:`Voeg ${t.reco.product} toe – dosis ${t.reco.dose||'zie toelichting'}. ${t.reco.method||''}`,s:5}]]:[]),[])}
+ if(!R.trials.length)s4.push([{v:'Nog geen potproeven.',s:11}]);
+ const s5=[T('Plantanalyses (mg/kg ds)'),[],hd(['Datum','Staal',...PLANT]),...R.plant.map(a=>[{v:a.date||'',s:3},{v:a.sample||'',s:3},...PLANT.map(k=>{const x=a.values?.[k];return{v:x?(x.lt?'<':'')+fmt(x.m):'',s:3}})]),[],T('Uitloogtest (mg/kg ds, L/S=10)'),[]];
+ for(const a of R.leach){s5.push([{v:`${a.date||''} · ${a.sample||''}`,s:10}],hd(['Stof','Waarde']),...Object.entries(a.values||{}).map(([k,x])=>[{v:k,s:3},{v:(x.lt?'<':'')+fmt(x.m),s:3}]),[])}
+ const s6=[T('Opvolging van de hoop'),[],hd(['Datum','Wat','Details']),...R.fu.map(f=>[{v:f.date||'',s:3},{v:f.type||'',s:3},{v:fuDetails(f),s:3}]),[],T('Acties Eco-GenX ↔ Nortier'),[],hd(['Gevraagd','Taak','Voor','Status']),...R.acts.map(a=>[{v:(a.created||'').slice(0,10),s:3},{v:a.title,s:3},{v:a.to==='eco'?'Eco-GenX':'Nortier',s:3},{v:a.status==='done'?'Gedaan '+(a.done||'').slice(0,10):'Open',s:a.status==='done'?5:7}])];
+ return xlsxBuild([{name:'1 Partij & oordeel',cols:[22,70],rows:s1,footer:foot},{name:'2 Parameters',cols:[24,10,8,9,9,10,18,20],rows:s2,footer:foot},{name:'3 Voortgang',cols:[22,...rounds.map(()=>12),9,11,14],rows:s3,footer:foot},
+  {name:'4 Potproef',cols:[26,10,10,10,10,10,10,10,12],rows:s4,footer:foot},{name:'5 Plant & uitloging',cols:[14,24,8,8,8,8,8,8,8,8],rows:s5,footer:foot},{name:'6 Opvolging',cols:[12,24,60,14],rows:s6,footer:foot}])}
+
+/* ---------- lange tabel (zoals Melsbroek) ---------- */
+const LONGH=['Value','Species','PollutantLevel','Treatment','Matrix','Time','Location','Latitude','Longitude','Depth','Condition','Measurement','Unit','Value_std','LN','Wonen','Industrie','Class','Batch','Vak','LabRef','Source'];
+function longRows(ids){const out=[],xd=d=>d?{v:Math.round((Date.parse(d+'T00:00:00Z')-Date.UTC(1899,11,30))/864e5),s:12}:'';const val=x=>x.lt?'<'+x.m:x.m;
+ const MAT={soil:'Soil',plant:'Plant',leaching:'Leachate'};
+ const push=(b,x,k,o)=>{const p=P(k),c=p&&!p.info&&o.std!=null?cls(p,o.std):'';out.push([val(x),o.sample||'',EN[k]||k,o.treat||'',o.matrix,xd(o.date),'Nortier Oostburg','','',o.depth||'',o.cond||'',EN[k]||k,o.unit||(p?.u||'mg/kg ds'),o.std==null?'':+(+o.std).toPrecision(5),p?.ln??'',p?.w??'',p?.i??'',c?PCL[c]:'',b.id,b.vak||'',o.lab||'',o.src||''])};
+ for(const id of ids){const b=S.batches.find(x=>x.id===id);if(!b)continue;
+  for(const a of S.analyses.filter(a=>a.batchId===id).sort((x,y)=>(x.date||'').localeCompare(y.date||'')))for(const[k,x]of Object.entries(a.values||{})){if(x.m==null&&x.s==null)continue;
+   const xx=x.m==null?{m:x.s,lt:false}:x;push(b,xx,k,{sample:a.sample,treat:a.stage,matrix:MAT[a.matrix]||a.matrix,date:a.date,std:a.matrix==='soil'&&P(k)?sval(a,k):null,unit:a.matrix==='leaching'?'mg/kg ds (L/S=10)':a.matrix==='plant'?'mg/kg ds (plant)':null,lab:a.lab,src:x.m==null?'Toetsingsheet (enkel gest. waarde)':'analyse'})}
+  for(const t of S.trials.filter(t=>t.batchId===id)){if(t.design==='prepost'){for(const r of t.reps||[])for(const[ph,obj]of[['start',r.pre],['einde',r.post]])for(const[k,x]of Object.entries(obj||{}))push(b,x,k,{sample:`${t.name} – ${r.name}`,treat:`${t.short||'Potproef'} ${ph}`,matrix:'Soil (pot)',date:(ph==='start'?r.preDate:r.postDate)||t.date,cond:r.name,std:x.s??stdz(k,x.m,x.lt,t.lutum,t.om),lab:t.lab,src:'potproef'})}
+   else for(const r of t.rows||[])for(const[k,v]of Object.entries(r.vals||{}))if(v!=null)push(b,{m:v,lt:false},k,{sample:t.name,treat:r.name,matrix:'Pot test',date:t.date,cond:[r.product,r.dose].filter(x=>x&&x!=='–').join(' '),std:null,unit:t.medium||'',src:'potproef'})}}
+ return out}
+function longXlsx(ids,name){const rows=longRows(ids);return xlsxBuild([{name:'results_long',cols:[10,30,16,18,10,12,16,9,9,9,14,16,16,11,8,8,9,18,12,9,14,18],rows:[LONGH.map(v=>({v,s:1})),...rows]},
+ {name:'Uitleg',cols:[18,90],rows:[[{v:'Lange tabel – Nortier × Eco-GenX',s:2}],[],...[['Value','Gemeten waarde zoals op het rapport; "<" = onder detectielimiet (tekst, zoals in Melsbroek)'],['Species','Staal-ID / omschrijving'],['PollutantLevel / Measurement','Stof (Engelse naam)'],['Treatment','Fase (T0, Jaar 1…) of behandeling in de potproef'],['Matrix','Soil, Soil (pot), Plant, Leachate, Pot test'],['Time','Datum staalname'],['Condition','Herhaling of product + dosis'],['Value_std','Gestandaardiseerd op lutum/org. stof (bodem)'],['LN / Wonen / Industrie','Normen'],['Class','Klasse van Value_std'],['Batch / Vak','Partijcode en vak'],[],['Nieuwe resultaten','Voeg rijen onderaan toe met dezelfde kolommen. Inlezen in Python: pandas.read_excel(bestand, sheet_name="results_long")']].map(([a,b])=>[{v:a||'',s:10},{v:b||'',s:3}])]}])}
+
+/* ---------- PDF-rapport A4 staand ---------- */
+let pdfLibP=null;const loadPdfLib=()=>pdfLibP||(pdfLibP=new Promise((ok,no)=>{if(window.PDFLib)return ok(window.PDFLib);const s=document.createElement('script');s.src=new URL('lib/pdf-lib.min.js',location.href).href;s.onload=()=>ok(window.PDFLib);s.onerror=()=>{pdfLibP=null;no(new Error('pdf-lib niet geladen'))};document.head.appendChild(s)}));
+const WIN='–—‘’“”•…€™×µ°²³';const pclean=s=>String(s??'').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/[→⟶]/g,'->').replace(/↔/g,'<->').replace(/✓/g,'').replace(/[  ]/g,' ').split('').map(c=>c.charCodeAt(0)<256||WIN.includes(c)?c:'?').join('');
+async function batchPdf(id){const L=await loadPdfLib(),{PDFDocument,StandardFonts,rgb}=L;const R=reportData(id),{b,st}=R;
+ const doc=await PDFDocument.create();const F=await doc.embedFont(StandardFonts.Helvetica),FB=await doc.embedFont(StandardFonts.HelveticaBold),FI=await doc.embedFont(StandardFonts.HelveticaOblique);
+ const hex=h=>rgb(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255);
+ const C={teal:hex('#2e7766'),dk:hex('#1d4f44'),ink:hex('#13201c'),mute:hex('#5b6b66'),line:hex('#dde4e1'),head:hex('#eef2f0'),white:rgb(1,1,1)};
+ const CF={green:['#e3f4e9','#1f8a4c'],lime:['#eef6d6','#5f8a00'],amber:['#fdf0dc','#b86e00'],red:['#fbe3e1','#c0261f'],dark:['#f1dbe4','#6d1033'],grey:['#eceeed','#7a8681']};
+ const W=595.28,H=841.89,M=44;let pg,y;
+ const tw=(s,sz,f)=>f.widthOfTextAtSize(pclean(s),sz);
+ const wrap=(s,w,sz,f)=>{const out=[];for(const para of pclean(s).split('\n')){let line='';for(const wd of para.split(/\s+/)){const t=line?line+' '+wd:wd;if(tw(t,sz,f)>w&&line){out.push(line);line=wd}else line=t}out.push(line)}return out};
+ const txt=(s,x,yy,sz=10,f=F,c=C.ink)=>pg.drawText(pclean(s),{x,y:yy,size:sz,font:f,color:c});
+ const newPage=()=>{pg=doc.addPage([W,H]);pg.drawRectangle({x:0,y:H-54,width:W,height:54,color:C.dk});txt('ECO-GENX  |  RAPPORT GRONDPARTIJ',M,H-24,9,FB,hex('#bfe0d7'));txt(`${b.id} · ${b.vak||''}`,M,H-42,15,FB,C.white);
+  txt(dtxt(today()),W-M-tw(dtxt(today()),9,F),H-24,9,F,hex('#bfe0d7'));y=H-80};
+ const need=h=>{if(y-h<M+24)newPage()};
+ const h2=s=>{need(40);y-=8;txt(s,M,y-14,13,FB,C.teal);y-=20;pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:1,color:C.teal});y-=10};
+ const para=(s,sz=10,f=F,c=C.ink)=>{for(const l of wrap(s,W-2*M,sz,f)){need(sz+5);txt(l,M,y-sz,sz,f,c);y-=sz+4}};
+ const kv=rows=>{for(const[k,v]of rows){if(v==null||v==='')continue;const ls=wrap(String(v),W-2*M-130,10,F);need(ls.length*14+2);txt(k,M,y-10,9,FB,C.mute);ls.forEach((l,i)=>txt(l,M+130,y-10-i*14,10));y-=ls.length*14+4}};
+ const table=(cols,rows)=>{const tot=cols.reduce((s,c)=>s+c.w,0),sc=(W-2*M)/tot;cols.forEach(c=>c.pw=c.w*sc);
+  const drawHead=()=>{const hh=Math.max(...cols.map(c=>wrap(c.t,c.pw-8,8,FB).length))*10+8;need(hh+16);pg.drawRectangle({x:M,y:y-hh,width:W-2*M,height:hh,color:C.head});let x=M;
+   for(const c of cols){wrap(c.t,c.pw-8,8,FB).forEach((l,i)=>txt(l,c.num?x+c.pw-4-tw(l,8,FB):x+4,y-11-i*10,8,FB,C.mute));x+=c.pw}y-=hh};
+  drawHead();for(const r of rows){const cells=r.map((cv,i)=>{const o=cv&&typeof cv==='object'?cv:{v:cv};return{...o,lines:wrap(o.v??'',cols[i].pw-8,9,o.b?FB:F)}});
+   const rh=Math.max(...cells.map(c=>c.lines.length))*11+7;if(y-rh<M+24){newPage();drawHead()}let x=M;
+   cells.forEach((c,i)=>{const col=cols[i];if(c.c){const[bg,fg]=CF[c.c];pg.drawRectangle({x:x+1,y:y-rh+1,width:col.pw-2,height:rh-2,color:hex(bg)});c.fg=hex(fg)}
+    c.lines.forEach((l,j)=>txt(l,col.num?x+col.pw-4-tw(l,9,c.b?FB:F):x+4,y-11-j*11,9,c.b||c.c?FB:F,c.fg||C.ink));x+=col.pw});
+   y-=rh;pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:.5,color:C.line})}y-=8};
+ const f4=v=>v==null?'':fmt(v);
+ newPage();
+ h2('1. Partijgegevens');kv([['Partij',b.id],['Vak',b.vak],['Oude namen',(b.legacy||[]).join(', ')],['Labo-/projectnr.',b.labRef],['Intake (T0)',b.intake?dtxt(b.intake):''],['Herkomst',b.origin],['Bodemtype',b.soilType],['Volume / massa',[b.volume&&b.volume+' m3',b.mass&&b.mass+' ton ds'].filter(Boolean).join(' · ')],['Status',b.status],['Uitkomst fyto',b.outcome]]);
+ h2('2. Oordeel');{const[bg,fg]=CF[st.c];const ls=wrap(st.av.d,W-2*M-24,10,F);const bh=34+ls.length*13;need(bh+6);pg.drawRectangle({x:M,y:y-bh,width:W-2*M,height:bh,color:hex(bg),borderColor:hex(fg),borderWidth:1.5});
+  txt(st.av.t,M+12,y-22,15,FB,hex(fg));ls.forEach((l,i)=>txt(l,M+12,y-38-i*13,10));y-=bh+8;
+  para('Regel: alles <= LN, of max. 2 stoffen tussen LN en 2× LN (en niet boven Wonen) = OK voor AP04 / Landbouw-Natuur. Waarden gestandaardiseerd op lutum en organische stof.',8,FI,C.mute)}
+ if(R.rv){y-=4;txt('Beoordeling Eco-GenX',M,y-11,11,FB,C.ink);y-=16;kv([['Beslissing',ADVICE[R.rv.status]?.t],['Datum / door',[R.rv.date?dtxt(R.rv.date):'',R.rv.by].filter(Boolean).join(' · ')],['Advies',R.rv.advice]])}
+ if(R.reco){const r=R.reco.reco;const s=`Voeg ${r.product} toe – dosis ${r.dose||'zie toelichting'}.${r.method?' '+r.method+'.':''}${r.note?' '+r.note:''}`;const ls=wrap(s,W-2*M-24,11,FB);const bh=26+ls.length*14;need(bh+8);y-=4;
+  pg.drawRectangle({x:M,y:y-bh,width:W-2*M,height:bh,color:hex('#e3f4e9'),borderColor:hex('#1f8a4c'),borderWidth:1.5});txt('BEHANDELADVIES',M+12,y-15,8,FB,hex('#1f8a4c'));ls.forEach((l,i)=>txt(l,M+12,y-30-i*14,11,FB));y-=bh+8}
+ h2('3. Parameters (gestandaardiseerd, mg/kg ds)');
+ table([{t:'Stof',w:30},{t:'Waarde',w:13,num:1},{t:'× LN',w:9,num:1},{t:'LN',w:10,num:1},{t:'Wonen',w:10,num:1},{t:'Industrie',w:11,num:1},{t:'Klasse',w:22}],
+  R.N.map(p=>{const v=st.cur[p.k],c=p.info?'grey':cls(p,v),old=st.from[p.k]!==st.last;return[p.n+(old?` (${st.from[p.k].stage||''})`:''),f4(v),p.info?'':nl(v/p.ln,1),f4(p.ln),f4(p.w),f4(p.i),{v:p.info?'info':PCL[c],c}]}));
+ if(R.prog.length){h2('4. Komen we dichter bij het doel?');const rs=st.rounds;
+  table([{t:'Stof',w:24},...rs.map(r=>({t:`${r.stage||''} ${r.date?r.date.slice(0,7):''}`,w:12,num:1})),{t:'Doel LN',w:10,num:1},{t:'Afgelegd',w:11,num:1},{t:'LN verwacht',w:13}],
+   R.prog.map(g=>[g.p.n.replace(/ \(.*/,''),...rs.map(r=>f4(r.vals[g.p.k])),f4(g.p.ln),{v:g.prog==null?'enkel T0':g.prog<=0?'geen daling':Math.round(g.prog*100)+'%',c:g.last.v<=g.p.ln?'green':g.prog>0?'amber':'grey'},g.eta||'']));
+  para('Afgelegd = deel van de nodige daling van T0 naar LN. Verwacht jaar = rechte lijn door de metingen; ruwe schatting.',8,FI,C.mute)}
+ if(R.trials.length){h2('5. Potproeven');for(const t of R.trials){if(t.design==='prepost'){const c=prepostCalc(t);if(!c)continue;need(40);txt(t.name,M,y-11,11,FB);y-=15;para(`start -> einde · ${c.reps.length} herhalingen · duur ${c.dur} jaar · ${t.medium||''}`,8,FI,C.mute);y-=2;
+   const bt=c.batchY==null?'':!isFinite(c.batchY)?'Bij dit tempo raakt de partij niet tot Landbouw/Natuur: minstens één stof daalt niet.':`Bij dit tempo is de partij OK (alles <= LN, max. 2 stoffen <= 2× LN) na ± ${fy(c.batchY)} jaar (grens ${c.hor} jaar).`;para(bt,10,FB);y-=4;
+   const act=c.rows.filter(r=>!r.missing),sc=Math.max(30,...act.filter(r=>!r.flat).flatMap(r=>[Math.abs(r.mean),...r.per.map(x=>Math.abs(x.pct))]))*1.1,lw=110,bw=W-2*M-lw-50,cx=M+lw+bw/2;
+   need(28);txt('% verandering start -> einde. Balk = gemiddelde, bolletje = herhaling. Groen = in elke herhaling minstens 10 % lager.',M,y-8,7,FI,C.mute);y-=12;txt('stijging',M+lw,y-8,7,F,C.mute);txt('0',cx-2,y-8,7,F,C.mute);txt('daling',M+lw+bw-tw('daling',7,F),y-8,7,F,C.mute);y-=12;
+   for(const r of act){need(18);txt(r.p.n.replace(/ \(.*/,''),M,y-11,9,F,r.flat?C.mute:C.ink);if(r.flat){txt('niet opnieuw gemeten',M+lw+6,y-11,8,FI,C.mute);y-=18;continue}
+    pg.drawRectangle({x:M+lw,y:y-14,width:bw,height:14,color:hex('#eceeed')});pg.drawLine({start:{x:cx,y:y+1},end:{x:cx,y:y-15},thickness:.7,color:C.mute});
+    const xm=cx+clamp(r.mean,-sc,sc)/sc*bw/2;pg.drawRectangle({x:Math.min(cx,xm),y:y-11,width:Math.abs(xm-cx),height:8,color:hex(r.mean>=0?(r.clear?'#1f8a4c':'#7fae1a'):'#c0261f')});
+    for(const x of r.per)pg.drawCircle({x:cx+clamp(x.pct,-sc,sc)/sc*bw/2,y:y-7,size:3,color:C.white,borderColor:C.ink,borderWidth:1});
+    const vs=Math.round(r.mean)===0?'0%':(r.mean>0?'-':'+')+Math.abs(Math.round(r.mean))+'%';txt(vs,W-M-tw(vs,9,FB),y-11,9,FB,hex(r.mean>=0?'#1f8a4c':'#c0261f'));y-=18}
+   y-=6;const pp=v=>Math.round(v)===0?'0%':(v>0?'-':'+')+Math.abs(Math.round(v))+'%';
+   table([{t:'Stof',w:19},{t:'Start proef',w:14},{t:'Na proef',w:14},{t:'Daling (per herh.)',w:15,num:1},{t:'Daling/jaar',w:9,num:1},{t:'Jaren tot 2× LN',w:9,num:1},{t:'Jaren tot LN',w:9,num:1},{t:'Haalbaar?',w:16}],
+    c.rows.map(r=>r.missing?[{v:r.p.n.replace(/ \(.*/,'')},'','','','','','',{v:'niet gemeten'}]:[r.p.n.replace(/ \(.*/,''),{v:PCL[r.pc]+'\n'+fmt(r.preS),c:r.pc},{v:PCL[r.c]+'\n'+fmt(r.postS),c:r.c},r.flat?'–':pp(r.mean)+'\n'+r.per.map(x=>pp(x.pct)).join(' / '),r.flat||r.ok?'–':r.ra>0?'-'+Math.round(r.ra*100)+'%':'geen',r.postS<=r.cap?'0':r.flat?'?':fy(r.y2),r.ok?'0':r.flat?'?':fy(r.yLN),{v:r.feas.t,c:r.feas.c}]));
+   if(t.reco?.note||t.reco?.product)para('Conclusie Eco-GenX: '+[t.reco.product&&`voeg ${t.reco.product} toe – dosis ${t.reco.dose||''}`,t.reco.method,t.reco.note].filter(Boolean).join('. '),10,FB);
+   para('Jaren = hoe lang het nog duurt van het gehalte na de proef tot de grens, als elk jaar hetzelfde percentage verdwijnt; ruwe schatting, in het veld meestal trager. 2× LN-grens = 2× LN of Wonen als die lager is. Zonder controle zonder additief is niet te zeggen welk deel van het effect van de irrigatie en welk van het additief komt.',8,FI,C.mute);if(t.note)para('Opmerking: '+t.note,8,FI,C.mute);continue}
+  const c=trialCalc(t);if(!c)continue;need(30);txt(t.name,M,y-11,11,FB);y-=15;para(`${t.date?dtxt(t.date)+' · ':''}${t.medium||''} · beter = ${t.better==='higher'?'hoger':'lager'} dan controle`,8,FI,C.mute);y-=2;
+  table([{t:'Behandeling',w:26},...c.keys.map(k=>({t:lab(k),w:10,num:1})),{t:'Gem. effect t.o.v. controle',w:16,num:1}],[[c.ctl.name+' (controle)',...c.keys.map(k=>f4(c.ctl.vals[k])),'–'],...c.rank.map(x=>[{v:x.r.name,b:x===c.rank[0]},...c.keys.map(k=>f4(x.r.vals[k])),{v:(x.avg>0?'+':'')+Math.round(x.avg)+'%',c:x===c.rank[0]?'green':undefined}])])}}
+ if(R.plant.length){h2('6. Plantanalyses (mg/kg ds)');table([{t:'Datum',w:14},{t:'Staal',w:22},...PLANT.map(k=>({t:k,w:8,num:1}))],R.plant.map(a=>[a.date||'',a.sample||'',...PLANT.map(k=>{const x=a.values?.[k];return x?(x.lt?'<':'')+fmt(x.m):''})]))}
+ if(R.leach.length){h2('7. Uitloogtest (mg/kg ds, L/S=10)');for(const a of R.leach){const e=Object.entries(a.values||{});const half=Math.ceil(e.length/2);para(`${a.date?dtxt(a.date):''} · ${a.sample||''}`,9,FB);
+  table([{t:'Stof',w:10},{t:'Waarde',w:14,num:1},{t:'Stof',w:10},{t:'Waarde',w:14,num:1}],e.slice(0,half).map(([k,x],i)=>{const z=e[half+i];return[k,(x.lt?'<':'')+fmt(x.m),z?z[0]:'',z?(z[1].lt?'<':'')+fmt(z[1].m):'']}))}}
+ if(R.fu.length||R.acts.length){h2('8. Opvolging & acties');if(R.fu.length)table([{t:'Datum',w:14},{t:'Wat',w:22},{t:'Details',w:64}],R.fu.map(f=>[f.date||'',f.type||'',fuDetails(f)]));
+  if(R.acts.length)table([{t:'Gevraagd',w:14},{t:'Taak',w:50},{t:'Voor',w:14},{t:'Status',w:22}],R.acts.map(a=>[(a.created||'').slice(0,10),a.title,a.to==='eco'?'Eco-GenX':'Nortier',{v:a.status==='done'?'Gedaan '+(a.done||'').slice(0,10):'Open',c:a.status==='done'?'green':'amber'}]))}
+ const pages=doc.getPages();pages.forEach((p,i)=>{p.drawText(pclean(`Eco-GenX · ${b.id} · opgemaakt ${dtxt(today())}`),{x:M,y:24,size:8,font:F,color:C.mute});const s=`Pagina ${i+1} van ${pages.length}`;p.drawText(s,{x:W-M-F.widthOfTextAtSize(s,8),y:24,size:8,font:F,color:C.mute})});
+ return await doc.save()}
+async function saveFile(name,data){if(!downloads){toast('Downloaden kan niet in deze weergave.');return}try{await downloads.save({filename:name,data});toast('Bestand klaar: '+name)}catch(e){if(e?.code!=='declined')toast('Downloaden mislukt ('+(e?.code||'fout')+')')}}
+
+/* ---------- acties & meldingen ---------- */
+const ROLE=()=>owner?'eco':'nortier';
+const PRESET={nortier:['2 emmers grond klaarzetten voor potproef','Additief toevoegen volgens advies','Hoop aanleggen','AP04-bodemstaal laten nemen','Plantstaal nemen'],eco:['Emmers staan klaar – mogen opgehaald worden','Nieuw rapport opgeladen – graag beoordelen','Vraag aan Eco-GenX']};
+const nowIso=()=>new Date().toISOString();
+function notifications(){const seen=S.seen||new Date(Date.now()-14*864e5).toISOString(),me=ROLE(),out=[];const bv=id=>(S.batches.find(b=>b.id===id)||{}).vak||'';
+ for(const a of S.actions){if(a.to===me&&a.status!=='done'&&(a.created||'')>seen)out.push({t:a.created,b:a.batchId,txt:`Nieuwe taak voor u: ${a.title}`,c:'amber'});
+  if(a.to!==me&&a.status==='done'&&(a.done||'')>seen)out.push({t:a.done,b:a.batchId,txt:`${a.to==='eco'?'Eco-GenX':'Nortier'} heeft afgevinkt: ${a.title}`,c:'green'})}
+ if(me==='nortier')for(const[id,r]of Object.entries(S.reviews))if(r.published!==false&&(r.updated||'')>seen)out.push({t:r.updated,b:id,txt:'Nieuw advies van Eco-GenX',c:'teal'});
+ if(me==='eco'){for(const d of S.docs)if((d.uploadedTs||'')>seen&&d.by!==uid)out.push({t:d.uploadedTs,b:d.batchId,txt:`Nieuw rapport opgeladen: ${d.filename||''}`,c:'grey'});
+  for(const f of S.followups)if((f.ts||'')>seen&&f.by!==uid)out.push({t:f.ts,b:f.batchId,txt:`Opvolging genoteerd: ${f.type}${f.date?' ('+dtxt(f.date)+')':''}`,c:'grey'})}
+ return out.map(o=>({...o,vak:bv(o.b)})).sort((a,b)=>b.t.localeCompare(a.t))}
+function updateBell(){const n=notifications().length,b=$('#bell');if(!b)return;if(window.STATIC_MODE){b.hidden=true;return}b.hidden=!S.loaded;b.textContent=n?`Meldingen (${n})`:'Meldingen';b.classList.toggle('has',!!n)}
+function showModal(force){const items=notifications();if(!items.length&&!force)return;const m=$('#modal');
+ m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt" style="margin:0 0 8px">${items.length?items.length+' nieuwe melding'+(items.length>1?'en':''):'Geen nieuwe meldingen'}</h3>
+ ${items.length?`<ul class="mlist">${items.map(i=>`<li><span class="pill P-${i.c==='teal'?'grey':i.c}">${h(dtxt(i.t.slice(0,10)))}</span> <a href="#b-${h(i.b)}" data-close="1">${h(i.b)} · ${h(i.vak)}</a><br>${h(i.txt)}</li>`).join('')}</ul>`:'<p class="mute">U bent helemaal bij.</p>'}
+ <div class="row" style="margin-top:12px;justify-content:flex-end"><button data-act="seen">Gezien</button></div></div>`;m.hidden=false;m.querySelector('button').focus()}
+async function markSeen(){$('#modal').hidden=true;if(!uid||!db)return;S.seen=nowIso();updateBell();try{await db.doc(`data/users/${uid}/state`).set({seen:S.seen})}catch(e){}}
+async function addAction(batchId,title,to){if(!title)return toast('Kies of typ een taak');return put('actions',newId(),{batchId,title,to,status:'open',created:nowIso(),by:uid||''})}
+function vActions(id){const list=S.actions.filter(a=>a.batchId===id).sort((a,b)=>(a.status==='done')-(b.status==='done')||(b.created||'').localeCompare(a.created||''));const me=ROLE();const to=me==='eco'?'nortier':'eco';
+ return`<div class="card"><b>Acties tussen Eco-GenX en Nortier</b><p class="small mute" style="margin:2px 0 8px">Vink af wat gedaan is. De andere kant krijgt een melding zodra ze de app opent.</p>
+ ${list.length?list.map(a=>`<label class="act ${a.status==='done'?'done':''}"><input type="checkbox" data-act="toggleAct" data-id="${h(a.id)}" ${a.status==='done'?'checked':''} ${canWrite?'':'disabled'}><span><b>${h(a.title)}</b><br><span class="small mute">voor ${a.to==='eco'?'Eco-GenX':'Nortier'} · gevraagd ${h(dtxt((a.created||'').slice(0,10)))}${a.status==='done'?' · gedaan '+h(dtxt((a.done||'').slice(0,10))):''}</span></span></label>`).join(''):'<p class="mute small">Nog geen acties.</p>'}
+ ${canWrite?`<div class="row" style="margin-top:8px"><select id="acP-${h(id)}" style="flex:2;min-width:200px"><option value="">— kies een taak voor ${to==='eco'?'Eco-GenX':'Nortier'} —</option>${PRESET[to].map(p=>`<option>${h(p)}</option>`).join('')}</select><input id="acT-${h(id)}" placeholder="of typ zelf" style="flex:2;min-width:160px"><button data-act="addAct" data-id="${h(id)}" data-to="${to}">Taak toevoegen</button></div>`:''}</div>`}
+
+/* ---------- GitHub-versie: gegevens uit data/*.xlsx ---------- */
+const XMAP={'organische stof':'om','lutum':'lutum','ph':'ph','barium':'Ba','cadmium':'Cd','kobalt':'Co','chroom':'Cr','koper':'Cu','kwik':'Hg','molybdeen':'Mo','nikkel':'Ni','lood':'Pb','zink':'Zn','arseen':'As',
+ 'som pcbs 7':'PCB','paks 10 van vrom':'PAH','minerale olie c10-c40':'OIL','minerale olie':'OIL_ALT','pfos total':'PFOS','pfoa total':'PFOA'};
+const HEADS=['species','experiment','treatment','tissue','time','location','batchref','depth','name_nortier','name_database','phase','replicate','original'];
+const cellVal=v=>{if(v==null||v==='')return null;if(typeof v==='number')return{m:v,lt:false};const s=String(v).trim();if(!s)return null;const lt=/^</.test(s);const n=num(s.replace(/^[<>]\s*/,''));return n==null?null:{m:n,lt}};
+const stageOf=ph=>{const p=String(ph||'').trim();if(/^t0$/i.test(p))return'T0 (intake)';const y=p.match(/^y(\d+)/i);if(y)return'Jaar '+y[1];if(/^extra|^x$/i.test(p))return'Extra staal';return p};
+function wideSheet(sh){if(!sh)return[];const g=sh.grid;const rowOf={},params=[];let after=false;
+ for(let r=0;r<g.length;r++){const a=String(g[r]?.[0]??'').trim();if(!a)continue;const l=a.toLowerCase();if(!after&&HEADS.includes(l)){rowOf[l]=r;if(l==='original')after=true;continue}if(after)params.push([r,a])}
+ const ncol=Math.max(0,...g.map(r=>r?r.length:0));const cols=[];
+ for(let c=6;c<ncol;c++){const hd={};for(const k of HEADS)hd[k]=rowOf[k]!=null?g[rowOf[k]]?.[c]:null;const vals={};let any=false,lutum=null,om=null,ph=null;
+  for(const[r,name]of params){const v=g[r]?.[c];if(v==null||v==='')continue;const key=XMAP[name.toLowerCase()]||name;
+   if(key==='lutum'){lutum=num(v);continue}if(key==='om'){om=num(v);continue}if(key==='ph'){ph=num(v);continue}const cv=cellVal(v);if(!cv)continue;any=true;
+   if(key==='OIL_ALT'){if(!vals.OIL)vals.OIL=cv;continue}vals[key]=cv}
+  if(!any&&!hd.original)continue;cols.push({c,hd,vals,lutum,om,ph,any})}
+ return cols}
+const kvSheet=sh=>{const o={};for(const r of sh?.grid||[]){const k=String(r?.[0]??'').trim();if(k)o[k.toLowerCase()]=r[1]}return o};
+const advKey=t=>{const s=String(t||'').toLowerCase();if(!s)return null;const e=Object.entries(ADVICE).find(([k,a])=>a.t.toLowerCase()===s);if(e)return e[0];
+ if(/niet haalbaar|andere route|grondwas/.test(s))return'other';if(/potproef/.test(s))return'pot';if(/start fyto/.test(s))return'phyto';if(/verderzet|opvolging/.test(s))return'monitor';if(/bemonster|analyse/.test(s))return'resample';if(/ok|hergebruik/.test(s))return'ok';return null};
+async function loadBatchFile(file){const buf=await (await fetch('data/'+encodeURIComponent(file),{cache:'no-store'})).arrayBuffer();const sheets=await xlsxRead(buf);const by=n=>sheets.find(s=>s.name.toLowerCase()===n.toLowerCase());
+ const info=kvSheet(by('Info'));const id=String(info['partijcode']||file.split('_')[0]).trim();
+ const b={id,vak:info['vak']||'',legacy:String(info['oude namen']||'').split(',').map(s=>s.trim()).filter(Boolean),labRef:String(info['labo-/projectnr.']??''),intake:info['intake (datum)']?serialDate(info['intake (datum)']):'',
+  origin:info['herkomst']||'',soilType:info['bodemtype']||'',volume:num(info['volume (m³)']),mass:num(info['massa (ton ds)']),ph:num(info['ph']),status:info['status']||'Intake',outcome:info['uitkomst fyto']||'Niet gestart',treatment:info['behandeling']||'',notes:info['opmerkingen']||'',file};
+ const soil=wideSheet(by('Pollutants_soil')),gssd=wideSheet(by('Pollutants_soil_GSSD')),plants=wideSheet(by('Pollutants_plants'));
+ const gFor=col=>gssd.find(x=>x.hd.original&&x.hd.original===col.hd.original)||gssd.find(x=>x.c===col.c);
+ const allSoil=[...soil];for(const x of gssd)if(!soil.find(s=>(s.hd.original&&s.hd.original===x.hd.original)||s.c===x.c))allSoil.push({...x,vals:{},gOnly:true});
+ const an=[],trials={};const adv=kvSheet(by('Advies'));
+ for(const col of allSoil){const gx=col.gOnly?col:gFor(col);const keys=new Set([...Object.keys(col.vals),...Object.keys(gx?.vals||{})]);if(!keys.size)continue;
+  const values={};for(const k of keys){const m=col.vals[k],s=gx?.vals[k];values[k]={m:m?m.m:null,lt:m?m.lt:false,s:s&&!s.lt&&P(k)&&!P(k).info?s.m:null}}
+  const L=col.lutum??gx?.lutum,H=col.om??gx?.om,hd=col.hd,exp=String(hd.experiment||'');const date=hd.time!=null?serialDate(hd.time):'';
+  if(/pot/i.test(exp)){const key=exp+'|'+(hd.treatment||'');const t=trials[key]=trials[key]||{id:`${id}-${exp}-${hd.treatment||''}`.replace(/[^A-Za-z0-9_-]/g,'_'),batchId:id,design:'prepost',short:/leach/i.test(exp)?'Leaching':'Potproef',name:`${exp.replace(/_/g,' ')} – ${hd.treatment||''}`,medium:'bodem, mg/kg ds',lab:hd.batchref||'',reps:{},Ls:[],Hs:[],dates:{}};
+   const rep=String(hd.replicate??'1');const r=t.reps[rep]=t.reps[rep]||{name:'Herhaling '+rep};const ph=String(hd.phase||'').toLowerCase();const isEnd=/end|eind|t1/.test(ph);
+   r[isEnd?'post':'pre']=values;r[isEnd?'postDate':'preDate']=date;if(L!=null)t.Ls.push(L);if(H!=null)t.Hs.push(H);(t.dates[isEnd?'end':'start']=t.dates[isEnd?'end':'start']||[]).push(date);continue}
+  an.push({id:`${id}-s-${col.c}`,batchId:id,date,stage:stageOf(hd.phase),matrix:/leach/i.test(hd.tissue||'')?'leaching':'soil',sample:hd.original||'',lab:hd.batchref||'',lutum:L??null,om:H??null,ph:col.ph??null,values,verified:true})}
+ for(const col of plants){if(!col.any)continue;const hd=col.hd;const values={};for(const[k,x]of Object.entries(col.vals))values[k]={m:x.m,lt:x.lt,s:null};
+  an.push({id:`${id}-p-${col.c}`,batchId:id,date:hd.time!=null?serialDate(hd.time):'',stage:/pot/i.test(hd.experiment||'')?`${hd.experiment} ${hd.treatment||''} ${hd.phase||''}`:stageOf(hd.phase),matrix:'plant',sample:[hd.original,hd.species,hd.tissue].filter(Boolean).join(' · '),lab:hd.batchref||'',values,verified:true})}
+ const u=by('Uitloogtest');if(u){const kv=kvSheet(u);const vals={};let on=false;for(const r of u.grid){const a=String(r?.[0]??'').trim();if(a.toLowerCase()==='stof'){on=true;continue}if(on&&a){const cv=cellVal(r[1]);if(cv)vals[a]={...cv,s:null}}}
+  if(Object.keys(vals).length)an.push({id:`${id}-leach`,batchId:id,date:kv['datum staalname']?serialDate(kv['datum staalname']):'',stage:'Extra staal',matrix:'leaching',sample:kv['staal']||'',lab:String(kv['labo-referentie']||''),values:vals,verified:true})}
+ const reco={product:String(adv['potproef – product']||''),dose:String(adv['potproef – dosis']||''),method:String(adv['potproef – toedienen']||''),note:String(adv['potproef – conclusie']||'')};
+ const yrsA=num(adv['potproef – duur (jaar)']),hor=num(adv['potproef – haalbaar als binnen (jaar)'])||5;
+ const tl=[];for(const t of Object.values(trials)){const reps=Object.values(t.reps).filter(r=>r.pre&&r.post);if(!reps.length)continue;const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+  const s0=(t.dates.start||[]).find(Boolean),e0=(t.dates.end||[]).find(Boolean);const yd=s0&&e0?(Date.parse(e0)-Date.parse(s0))/3.156e10:null;
+  tl.push({id:t.id,batchId:id,design:'prepost',short:t.short,name:t.name,medium:t.medium,lab:t.lab,lutum:avg(t.Ls),om:avg(t.Hs),date:s0||'',years:yrsA||(yd>0?+yd.toFixed(2):1),horizon:hor,reps,reco})}
+ const pt=by('Potproef');if(pt){try{const x=parsePot([pt]);tl.push({id:`${id}-potproef`,batchId:id,name:x.name,date:x.date,medium:x.medium,better:x.better,rows:x.rows,reco})}catch(e){}}
+ const rv=adv['beslissing']||adv['advies voor nortier']?{status:advKey(adv['beslissing']),date:adv['datum']?serialDate(adv['datum']):'',by:String(adv['door']||''),advice:String(adv['advies voor nortier']||''),published:!/^nee/i.test(String(adv['zichtbaar voor nortier']||'ja'))}:null;
+ const fu=[];const ov=by('Opvolging');if(ov)ov.grid.slice(1).forEach((r,i)=>{if(!r||r[0]==null||!r[1])return;fu.push({id:`${id}-f${i}`,batchId:id,date:serialDate(r[0]),type:String(r[1]),species:r[2]||'',additive:r[3]||'',dosage:r[4]||'',flow:r[5]||'',notes:r[6]||''})});
+ return{b,an,tl,rv:rv&&rv.published?rv:null,fu}}
+async function staticBoot(){owner=false;canWrite=false;uid=null;assets=null;sample=null;
+ downloads={save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return{status:'saved'}}};
+ document.querySelector('#nav a[data-v="upload"]')?.remove();
+ try{const man=await (await fetch('data/batches.json',{cache:'no-store'})).json();const res=await Promise.allSettled(man.files.map(loadBatchFile));const errs=[];
+  res.forEach((r,i)=>{if(r.status!=='fulfilled'){errs.push(man.files[i]+': '+(r.reason?.message||r.reason));return}const x=r.value;S.batches.push(x.b);S.analyses.push(...x.an);S.trials.push(...x.tl);if(x.rv)S.reviews[x.b.id]=x.rv;S.followups.push(...x.fu)});
+  S.static={updated:man.updated,files:man.files,errs}}catch(e){S.static={errs:['data/batches.json niet gevonden: '+e.message],files:[]}}
+ S.loaded=true;S.seenL=true;S.popped=true;render()}
+
+/* ---------- lijst ---------- */
+function vList(){const q=(S.q||'').toLowerCase(),f=S.f||'all';
+ let bs=S.batches.map(b=>({b,st:batchState(b)}));const counts={green:0,amber:0,red:0,dark:0,grey:0};bs.forEach(x=>counts[x.st.c]++);
+ const rem=reminders().filter(r=>['overdue','due'].includes(r.state));
+ bs=bs.filter(x=>(f==='all'||x.st.c===f)&&(!q||[x.b.id,x.b.vak,(x.b.legacy||[]).join(' '),x.b.labRef,x.b.origin].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.b.id.localeCompare(a.b.id));
+ const sErr=S.static?.errs?.length?`<div class="note" style="margin-bottom:12px"><b>Niet ingelezen:</b> ${S.static.errs.map(h).join('<br>')}</div>`:'';
+ return`${sErr}<h2>${S.batches.length} grondpartijen</h2>${S.static?.updated?`<p class="small mute" style="margin-top:-8px">Gegevens bijgewerkt op ${dtxt(S.static.updated)}</p>`:''}
+ <div class="kpis">${['green','amber','red','dark','grey'].map(c=>`<button class="kpi ghost" style="text-align:left;color:inherit;height:auto;border-color:${f===c?'var(--teal)':'var(--line)'}" data-filter="${f===c?'all':c}"><span class="row"><span class="lamp L-${c}"></span><span class="small mute">${LBL[c]}</span></span><b>${counts[c]}</b></button>`).join('')}
+ <a class="kpi" href="#opvolging" style="text-decoration:none;color:inherit"><span class="small mute">Opvolging te doen / te laat</span><b>${rem.length}</b></a></div>
+ <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Zoek op code, vak, oude naam, labonummer…" value="${h(S.q||'')}" style="flex:1;min-width:200px">${canWrite?'<button id="newB">+ Nieuwe partij</button>':''}</div>
+ <div id="newBox"></div>
+ <div class="card blist" style="padding:0">${bs.length?bs.map(({b,st})=>{const ex=norms().filter(p=>!p.info&&st.cur[p.k]>p.ln);
+  return`<a class="b" href="#b-${h(b.id)}"><span class="lamp L-${st.c}"></span><span><b>${h(b.id)}</b> <span class="mute">· ${h(b.vak||'geen vak')}</span><br><span class="small mute">${h((b.legacy||[]).join(' · '))}</span></span>
+  <span class="small hide-s">${ex.length?ex.map(p=>`<span class="pill P-${cls(p,st.cur[p.k])}">${h(lab(p.k))} ${nl(st.cur[p.k]/p.ln,1)}×</span>`).join(' '):st.last?'Alles onder LN':'<span class="mute">Nog geen bodemgegevens</span>'}<br><span class="mute">${h(b.status||'')}${st.rv?' · beoordeeld door Eco-GenX':''}</span></span>
+  <span class="pill P-${st.c}">${SHORT[st.c]}</span></a>`}).join(''):'<p class="mute" style="padding:16px">Nog geen partijen. Laad een rapport op of maak een partij aan.</p>'}</div>`}
+
+/* ---------- partij ---------- */
+function vBatch(id){const b=S.batches.find(x=>x.id===id);if(!b)return`<p>Partij ${h(id)} niet gevonden. <a href="#partijen">Terug naar alle partijen</a></p>`;
+ const st=batchState(b),rv0=st.rv,rv=rv0&&(owner||rv0.published!==false)?rv0:null,av=st.av,N=norms(),c=st.c,big=rv&&ADVICE[rv.status]?ADVICE[rv.status]:null;
+ const head=av.t;
+ const vals=st.cur,older=st.last?Object.keys(vals).filter(k=>st.from[k]!==st.last):[];
+ const docs=S.docs.filter(d=>d.batchId===id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const plant=S.analyses.filter(a=>a.batchId===id&&a.matrix==='plant').sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ const leach=S.analyses.filter(a=>a.batchId===id&&a.matrix==='leaching');
+ const trials=S.trials.filter(t=>t.batchId===id),reco=recoOf(id);
+ const fu=S.followups.filter(f=>f.batchId===id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const rem=reminders().filter(r=>r.batchId===id&&r.state!=='later');const nxt=rem.find(r=>r.state!=='done');
+ const prog=progress(id),sim=similar(id).slice(0,3);
+ return`<p class="small"><a href="#partijen">← Alle partijen</a></p>
+ <div class="row" style="justify-content:space-between"><h2 style="margin:0">${h(b.id)} <span class="mute" style="font-weight:600">· ${h(b.vak||'')}</span></h2><span class="tag">${h(b.status||'')}</span></div>
+ <p class="mute small" style="margin:4px 0 0">${b.legacy?.length?'Ook gekend als: '+h(b.legacy.join(' · '))+' · ':''}${b.labRef?'Labo-/projectnr. '+h(b.labRef)+' · ':''}Intake ${dtxt(b.intake)}</p>
+ <div class="dl" style="margin-bottom:14px"><button class="ghost" data-act="dlPdf" data-id="${h(id)}">Rapport downloaden (PDF, A4)</button><button class="ghost" data-act="dlXlsx" data-id="${h(id)}">Gegevens downloaden (Excel)</button><button class="ghost" data-act="dlLong" data-id="${h(id)}">Lange tabel (Excel, voor Python)</button></div>
+ <div class="verdict V-${c}"><div class="light"><i class="${c==='red'||c==='dark'?'on-red blink':''}"></i><i class="${c==='amber'?'on-amber':''}"></i><i class="${c==='green'?'on-green':''}"></i></div>
+  <div><b class="big">${h(head)}</b>
+  <p style="margin:6px 0 0">${h(av.d)}${st.last&&!st.last.verified?' <span class="tag">voorlopig – cijfers nog niet nagekeken door Eco-GenX</span>':''}</p>
+  ${st.last?`<p class="small mute" style="margin:4px 0 0">Op basis van het bodemstaal van ${dtxt(st.last.date)} (${h(st.last.stage||'')}${st.last.n>1?', gemiddelde van '+st.last.n+' stalen':''}).${older.length?' '+h(older.map(lab).join(', '))+' niet in dit staal – laatste eerdere waarde gebruikt.':''} Regel: alles ≤ LN, of max. 2 stoffen tussen LN en 2× LN (en niet boven Wonen) = OK voor AP04 / Landbouw-Natuur.</p>`:''}</div></div>
+
+ <div class="todo"><b style="font-size:18px">Wat moet Nortier nu doen?</b><ul>
+  ${big?`<li><b>${h(big.t)}</b></li>`:`<li>Wachten op de beoordeling van Eco-GenX.</li>`}
+  ${S.actions.filter(a=>a.batchId===id&&a.to==='nortier'&&a.status!=='done').map(a=>`<li>${h(a.title)} <span class="pill P-amber">open taak</span></li>`).join('')}
+  ${reco?`<li>Voeg <b>${h(reco.reco.product)}</b> toe – dosis <b>${h(reco.reco.dose||'zie advies')}</b>${reco.reco.method?' · '+h(reco.reco.method):''}. <span class="small mute">(uit ${h(reco.name)})</span></li>`:''}
+  ${nxt?`<li>${h(nxt.title)} – ${h(nxt.when)} <span class="pill P-${nxt.state==='overdue'?'red':nxt.state==='due'?'amber':'grey'}">${{overdue:'te laat',due:'nu doen',soon:'binnenkort'}[nxt.state]}</span></li>`:''}
+ </ul></div>
+ <div style="margin-top:14px">${vActions(id)}</div>
+
+ <div class="card"><div class="row" style="justify-content:space-between"><b>Beoordeling Eco-GenX</b>${rv?`<span class="small mute">${owner&&rv.published===false?'<span class="pill P-amber">Concept – nog niet zichtbaar voor Nortier</span> ':''}${rv.date?dtxt(rv.date)+' · ':''}${h(rv.by||'Eco-GenX')} – bekeken en beoordeeld</span>`:'<span class="pill P-grey">Nog niet beoordeeld</span>'}</div>
+  ${rv?`<p style="white-space:pre-wrap;margin:8px 0 0">${h(rv.advice||'')}</p>`:'<p class="mute" style="margin:8px 0 0">De automatische controle hierboven geldt tot Eco-GenX de partij bekeken heeft.</p>'}
+  ${owner?`<details style="margin-top:8px"><summary>${rv?'Beoordeling aanpassen':'Beoordeling schrijven'}</summary><div class="form" style="margin-top:6px">
+   <label>Beslissing<select id="rvS">${Object.entries(ADVICE).map(([k,a])=>`<option value="${k}" ${rv?.status===k?'selected':''}>${h(a.t)}</option>`).join('')}</select></label>
+   <label>Datum<input id="rvD" type="date" value="${h(rv?.date||today())}"></label><label>Beoordeeld door<input id="rvB" value="${h(rv?.by||'Sofie Thijs')}"></label></div>
+   <label style="margin-top:8px">Advies voor Nortier<textarea id="rvA">${h(rv?.advice||'')}</textarea></label>
+   <p class="small" style="margin:10px 0 2px;font-weight:700">Taken voor Nortier (optioneel – worden verstuurd zodra het advies zichtbaar is)</p>${PRESET.nortier.map(t=>`<label class="act" style="padding:4px 0;border:0"><input type="checkbox" class="rvT" value="${h(t)}"><span>${h(t)}</span></label>`).join('')}
+   <label class="act" style="border:0;margin-top:6px;font-weight:700"><input type="checkbox" id="rvP" ${rv&&rv.published!==false?'checked':''}><span>Klaar – zichtbaar maken voor Nortier (Nortier krijgt een melding)</span></label>
+   <div class="row" style="margin-top:8px"><button data-act="saveRv" data-id="${h(id)}">Beoordeling bewaren</button>${rv?`<button class="ghost" data-act="delRv" data-id="${h(id)}">Verwijderen</button>`:''}</div></details>`:''}</div>
+
+ <h3>Komen we dichter bij het doel?</h3>
+ <div class="card">${prog.length?`<p class="small mute" style="margin:0 0 4px">Per stof die bij de start (T0) boven LN zat: hoeveel van de nodige daling naar LN al bereikt is, volgens de jaarlijkse AP04-stalen.</p>
+  ${prog.map(g=>{const pc=g.prog==null?null:clamp(g.prog,0,1);const txt=g.prog==null?'Enkel T0 – wacht op een nieuwe meting':g.last.v<=g.p.ln?'Doel bereikt':g.prog<=0?'Nog geen daling':`${Math.round(g.prog*100)}% van de weg afgelegd`;
+   return`<div class="prog"><div><b>${h(g.p.n.replace(/ \(.*/,''))}</b><br><span class="small mute">${fmt(g.v0)} → ${fmt(g.last.v)} ${h(g.p.u||'mg/kg')}<br>doel LN = ${fmt(g.p.ln)}</span></div>
+   <div><div class="tr"><i style="width:${pc==null?0:pc*100}%"></i></div><div class="small mute" style="margin-top:3px">${g.pts.map(x=>`${h(x.st||'')}: ${fmt(x.v)}`).join(' → ')}</div></div>
+   <div><span class="pill P-${g.last.v<=g.p.ln?'green':g.prog>0?'amber':'grey'}">${h(txt)}</span>${g.eta&&g.eta!=='bereikt'?`<br><span class="small mute">LN verwacht: ${h(g.eta)}</span>`:''}</div></div>`}).join('')}
+  <p class="small mute" style="margin:8px 0 0">Het verwachte jaar is een rechte lijn door de metingen tot nu toe – een ruwe schatting, geen belofte.</p>`:'<p class="mute" style="margin:0">Geen stoffen boven LN bij de start, of nog geen bodemgegevens.</p>'}</div>
+
+ <h3>Parameters <span class="small mute" style="font-weight:400">– gestandaardiseerde waarden, klik op een rij voor het verloop over de jaren</span></h3>
+ <div class="card scroll" style="padding:6px 10px"><table><thead><tr><th>Parameter</th><th>Toestand</th><th class="pos" style="width:30%">Positie (LN · 2×LN · W · I)</th><th class="num">Waarde</th><th class="num">LN</th><th class="num">× LN</th><th class="num">W</th><th class="num">I</th></tr></thead><tbody>
+ ${N.filter(p=>vals[p.k]!=null).map(p=>{const v=vals[p.k],cc=p.info?'grey':cls(p,v);const pos=spos(p,v);const open=openRows.has(id+p.k);
+  return`<tr class="pr" data-row="${h(id+p.k)}"><td><b>${h(lab(p.k))}</b> <span class="small mute">${h(p.n)}</span></td><td><span class="pill P-${cc}">${p.info?'info':PCL[cc]}</span></td>
+  <td class="pos"><div class="scale"><span class="tick" style="left:30%"></span><span class="tick" style="left:62%"></span><span class="tick" style="left:85%"></span><span class="dot L-${cc}" style="left:${pos}%"></span></div></td><td class="num">${fmt(v)} <span class="small mute">${h(p.u||'mg/kg')}</span>${st.from[p.k]!==st.last?`<br><span class="tag">${h(st.from[p.k].stage||'')} ${st.from[p.k].date?.slice(0,4)||''}</span>`:''}</td><td class="num mute">${fmt(p.ln)}</td><td class="num">${p.info?'':`<span class="pill P-${cc}">${nl(v/p.ln,1)}×</span>`}</td><td class="num mute">${fmt(p.w)}</td><td class="num mute">${fmt(p.i)}</td></tr>
+  ${open?`<tr class="trend"><td colspan="8"><svg class="spark" data-k="${h(p.k)}" data-b="${h(id)}"></svg><div class="small mute">${st.rounds.filter(r=>r.vals[p.k]!=null).map(r=>`${h(r.stage||'')} ${dtxt(r.date)}: <b>${fmt(r.vals[p.k])}</b>`).join(' · ')}</div></td></tr>`:''}`}).join('')||'<tr><td colspan="8" class="mute">Nog geen bodemanalyses.</td></tr>'}
+ </tbody></table></div>
+
+ <h3>Potproeven &amp; behandelingen</h3>
+ ${trials.map(vTrial).join('')||'<div class="card"><p class="mute" style="margin:0">Nog geen resultaten van een potproef.</p></div>'}
+ ${owner?`<details class="card"><summary>+ Resultaten van een potproef toevoegen</summary>
+ <p style="margin:4px 0">Makkelijkst: download het sjabloon, vul het in Excel in en laad het hier op.</p><div class="row"><button class="ghost" data-act="potTpl">Sjabloon downloaden (Excel)</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Ingevuld sjabloon opladen<input type="file" id="potFile" data-id="${h(id)}" accept=".xlsx" style="display:none"></label></div>
+ <p class="small mute" style="margin:12px 0 4px">Of plak de tabel hieronder:</p><div class="form"><label>Naam<input id="trN" placeholder="Potproef 2026 – additieven"></label><label>Datum<input id="trD" type="date"></label><label>Gemeten in<input id="trM" placeholder="bodem / plant (spruit), mg/kg ds"></label>
+ <label>Wat is beter?<select id="trB"><option value="lower">Lager dan controle (gehalte daalt)</option><option value="higher">Hoger dan controle (plant neemt meer op)</option></select></label></div>
+ <label style="margin-top:8px">Plak de tabel uit Excel (eerste rij: Behandeling, Cr, Zn…; eerste gegevensrij = Controle)<textarea id="trT" placeholder="Behandeling	Cr	Zn&#10;Controle	1,23	14,2&#10;3% ZEO	0,87	10,2"></textarea></label><button style="margin-top:8px" data-act="addTrial" data-id="${h(id)}">Potproef bewaren</button></details>`:''}
+
+ <h3>Analyses door de jaren</h3>
+ <div class="card scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>Datum</th><th>Fase</th><th>Stalen</th><th>Oordeel</th><th>Nagekeken</th><th></th></tr></thead><tbody>
+ ${st.rounds.slice().reverse().map(r=>{const v=autoVerdict(r.vals);return`<tr><td>${dtxt(r.date)}</td><td>${h(r.stage||'')}</td><td>${r.n}${r.calc?' <span class="tag">gestandaardiseerd door app</span>':''}</td><td><span class="pill P-${v.c}">${h(v.t)}</span></td><td>${r.verified?'✓ Eco-GenX':'<span class="tag">na te kijken</span>'}</td>
+ <td>${owner?r.ids.map(i=>{const a=S.analyses.find(x=>x.id===i);return`<button class="ghost" data-act="verify" data-id="${h(i)}" style="min-height:34px;padding:0 10px">${a.verified?'Niet nagekeken':'Nagekeken'} ${h(a.sample||'')}</button> <button class="ghost" data-act="delA" data-id="${h(i)}" style="min-height:34px;padding:0 10px">Verwijderen</button>`}).join(' '):''}</td></tr>`}).join('')||'<tr><td colspan="6" class="mute">Nog geen.</td></tr>'}
+ </tbody></table>${S.analyses.filter(a=>a.batchId===id&&a.note).map(a=>`<p class="small mute" style="margin:6px 0">Opmerking (${dtxt(a.date)} ${h(a.sample||'')}): ${h(a.note)}</p>`).join('')}</div>
+
+ <div class="grid2"><div><h3>Plantanalyses</h3><div class="card scroll" style="padding:6px 10px">${plant.length?`<table><thead><tr><th>Datum</th>${PLANT.map(k=>`<th class="num">${k}</th>`).join('')}</tr></thead><tbody>${plant.map(a=>`<tr><td>${dtxt(a.date)}<br><span class="small mute">${h(a.sample||'')}</span></td>${PLANT.map(k=>{const x=a.values?.[k];return`<td class="num">${x?(x.lt?'&lt;':'')+fmt(x.m):'–'}</td>`}).join('')}</tr>`).join('')}</tbody></table><p class="small mute">mg/kg droge stof. Plantstalen: juni–juli en september–oktober.</p>`:'<p class="mute">Nog geen plantanalyses. Laad een BDB-certificaat op.</p>'}</div></div>
+ <div><h3>Opvolging van de hoop</h3><div class="card"><b>Herinneringen</b>${rem.length?`<ul style="padding-left:18px">${rem.map(r=>`<li><span class="pill P-${{overdue:'red',due:'amber',soon:'grey',done:'green'}[r.state]}">${{overdue:'te laat',due:'nu doen',soon:'binnenkort',done:'gedaan'}[r.state]}</span> ${h(r.title)} <span class="small mute">${h(r.when)}</span></li>`).join('')}</ul>`:`<p class="mute small">Herinneringen starten zodra “${FT.laid}” genoteerd is: jaarlijks een bodemstaal (AP04), plantstalen in juni–juli en september–oktober.</p>`}
+ <b>Logboek</b>${fu.length?`<table class="stack" style="margin-top:6px"><thead><tr><th>Datum</th><th>Wat</th><th>Details</th></tr></thead><tbody>${fu.map(f=>`<tr><td>${dtxt(f.date)}</td><td>${h(f.type)}</td><td class="small">${h(fuDetails(f))}</td></tr>`).join('')}</tbody></table>`:'<p class="mute small">Nog niets genoteerd.</p>'}
+ ${canWrite?`<p style="margin:8px 0 0"><a href="#opvolging" data-act="logFor" data-id="${h(id)}">+ Opvolging noteren voor deze hoop</a></p>`:''}</div></div></div>
+
+ ${leach.length?`<h3>Uitloogtest</h3><div class="card scroll" style="padding:6px 10px">${leach.map(a=>`<p class="small mute" style="margin:4px 0">${dtxt(a.date)} · ${h(a.sample||'')}</p><table><tbody><tr>${Object.entries(a.values||{}).map(([k,x])=>`<td class="small"><b>${h(k)}</b><br>${x.lt?'&lt;':''}${fmt(x.m)}</td>`).join('')}</tr></tbody></table>`).join('')}<p class="small mute">mg/kg ds (L/S = 10).</p></div>`:''}
+
+ <h3>Documenten</h3><div class="card">${docs.length?docs.map(d=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span><span class="tag">${h(DOCK[d.kind]||d.kind)}</span> ${d.assetId?`<a href="/_blob/${encodeURIComponent(d.assetId)}" target="_blank" rel="noopener">${h(d.filename||'bestand')}</a>`:h(d.filename||'')}</span><span class="small mute">${dtxt(d.date)}</span></div>`).join(''):'<p class="mute">Nog geen documenten.</p>'}</div>
+
+ <h3>Gelijkaardige partijen</h3><div class="card">${sim.length?sim.map(s=>{const rc=recoOf(s.b.id);return`<p style="margin:4px 0"><a href="#b-${h(s.b.id)}">${h(s.b.id)} · ${h(s.b.vak||'')}</a> <span class="pill P-grey">${s.sim}% gelijkaardig</span> <span class="small mute">uitkomst: ${h(s.b.outcome||'–')}${rc?' · werkte: '+h(rc.reco.product+' '+(rc.reco.dose||'')):''}</span></p>`}).join(''):'<p class="mute">Nog te weinig gedeelde gegevens om te vergelijken.</p>'}</div>
+
+ ${canWrite?`<details class="card"><summary>Gegevens van de partij aanpassen</summary>${batchForm(b)}<div class="row" style="margin-top:10px"><button data-act="saveB" data-id="${h(id)}">Bewaren</button></div></details>`:''}`}
+const fuDetails=f=>[f.species,f.additive&&('additief: '+f.additive),f.dosage&&('dosis: '+f.dosage),f.flow&&('debiet: '+f.flow),f.notes].filter(Boolean).join(' · ');
+
+function vPrePost(t){const c=prepostCalc(t);if(!c)return'';const t0=soilRounds(t.batchId)[0]?.vals||{};const R=t.reco||{};const act=c.rows.filter(r=>!r.missing&&!r.flat);
+ const sc=Math.max(30,...act.flatMap(r=>[Math.abs(r.mean),...r.per.map(x=>Math.abs(x.pct))]))*1.1;const pos=v=>50+clamp(v,-sc,sc)/sc*50;
+ const sg=v=>Math.round(v)===0?'0%':(v>0?'−':'+')+Math.abs(Math.round(v))+'%';const nm2=r=>r.p.n.replace(/ \(.*/,'');
+ const feasG=c.rows.filter(r=>!r.missing&&!r.ok);const by=cl=>feasG.filter(r=>r.feas.c===cl);
+ const bt=c.batchY==null?'':!isFinite(c.batchY)?'Bij dit tempo raakt de partij <b>niet</b> tot Landbouw/Natuur: minstens één stof daalt niet.':`Bij dit tempo is de partij OK (alles ≤ LN, max. 2 stoffen ≤ 2× LN) na <b>± ${fy(c.batchY)} jaar</b>${c.batchY>c.hor?' – langer dan de grens van '+c.hor+' jaar':''}.`;
+ return`<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:17px">${h(t.name)}</b><span class="small mute">${t.date?dtxt(t.date)+' · ':''}${h(t.medium||'')} · start → einde, ${c.reps.length} herhaling${c.reps.length>1?'en':''} · duur ${nl(c.dur,c.dur%1?1:0)} jaar</span></div>
+ ${R.product||R.note?`<div class="reco"><span class="small" style="font-weight:700;color:var(--g)">CONCLUSIE ECO-GENX</span>${R.product?`<b class="big">Voeg ${h(R.product)} toe – dosis ${h(R.dose||'zie toelichting')}</b>`:''}${R.method?`<p style="margin:4px 0 0">${h(R.method)}</p>`:''}${R.note?`<p style="margin:4px 0 0">${h(R.note)}</p>`:''}</div>`:''}
+ <div class="note" style="margin:8px 0"><b>Haalbaarheid (grens ${c.hor} jaar):</b> ${bt}${c.unknown.length?` Niet meegeteld omdat ze niet opnieuw gemeten werden: ${h(c.unknown.map(p=>p.n.replace(/ \(.*/,'')).join(', '))}.`:''}<br>
+ ${by('green').length?`<span class="pill P-green">haalbaar</span> ${h(by('green').map(nm2).join(', '))} `:''}${by('lime').length?`<span class="pill P-lime">deels / onzeker</span> ${h(by('lime').map(nm2).join(', '))} `:''}${by('amber').length?`<span class="pill P-amber">lang</span> ${h(by('amber').map(nm2).join(', '))} `:''}${by('red').length?`<span class="pill P-red">niet haalbaar</span> ${h(by('red').map(nm2).join(', '))}`:''}</div>
+ <p class="small mute" style="margin:0 0 6px">% daling per stof (gemeten waarden, start → einde), in dezelfde volgorde als de parameters. Balk = gemiddelde, bolletjes = herhalingen. Rechts = daling, links = stijging. Groen = in elke herhaling minstens 10 % lager.</p>
+ <div style="display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 64px;gap:4px 10px;align-items:center;font-size:14px">
+ <span></span><div class="small mute" style="display:flex;justify-content:space-between"><span>stijging</span><span>0</span><span>daling</span></div><span></span>
+ ${c.rows.map(r=>{if(r.missing||r.flat)return`<span class="mute">${h(lab(r.k))} <span class="small">${h(nm2(r).slice(0,14))}</span></span><div style="height:22px;border:1px dashed var(--line);border-radius:6px"></div><span class="small mute" style="text-align:right">${r.missing?'–':'n.g.'}</span>`;
+  const m=r.mean,a=pos(0),b=pos(m);return`<span>${h(lab(r.k))} <span class="small mute">${h(nm2(r).slice(0,14))}</span></span>
+ <div style="position:relative;height:22px;background:var(--nbg);border-radius:6px"><span style="position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--mute)"></span>
+ <i style="position:absolute;top:5px;height:12px;border-radius:4px;left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%;background:${m>=0?(r.clear?'var(--g)':'var(--y)'):'var(--r)'}"></i>
+ ${r.per.map(x=>`<span title="${h(x.rep)}: ${Math.round(x.pct)}%" style="position:absolute;top:6px;left:calc(${pos(x.pct)}% - 5px);width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--ink)"></span>`).join('')}</div>
+ <b style="text-align:right;color:${m>=0?'var(--g)':'var(--r)'}">${sg(m)}</b>`}).join('')}</div>
+ <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Stof</th><th>Start proef</th><th>Na proef</th><th class="num">Daling (per herh.)</th><th class="num">Daling / jaar</th><th class="num">Jaren tot 2× LN</th><th class="num">Jaren tot LN</th><th>Haalbaar?</th></tr></thead><tbody>
+ ${c.rows.map(r=>r.missing?`<tr class="mute"><td><b>${h(lab(r.k))}</b> <span class="small">${lab(r.k)===nm2(r)?'':h(nm2(r))}</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="small">niet gemeten</td></tr>`:
+ `<tr><td><b>${h(lab(r.k))}</b> <span class="small mute">${lab(r.k)===nm2(r)?'':h(nm2(r))}</span></td>
+ <td><span class="pill P-${r.pc}">${PCL[r.pc]}</span><br><span class="small mute">${fmt(r.preS)}${t0[r.k]!=null&&cls(r.p,t0[r.k])!==r.pc?` · T0 partij: ${PCL[cls(r.p,t0[r.k])]} (${fmt(t0[r.k])})`:''}</span></td><td><span class="pill P-${r.c}">${PCL[r.c]}</span><br><span class="small mute">${fmt(r.postS)}</span></td>
+ <td class="num">${r.flat?'–':`<b>${sg(r.mean)}</b><br><span class="small mute">${r.per.map(x=>sg(x.pct)).join(' / ')}</span>`}</td><td class="num">${r.flat||r.ok?'–':r.ra>0?'−'+Math.round(r.ra*100)+'%':'geen'}</td>
+ <td class="num">${r.postS<=r.cap?'0':r.flat?'?':fy(r.y2)}</td><td class="num">${r.ok?'0':r.flat?'?':fy(r.yLN)}</td><td><span class="pill P-${r.feas.c}">${h(r.feas.t)}</span><br><span class="small mute">${h(r.verdict)}</span></td></tr>`).join('')}</tbody></table></div>
+ <p class="small mute">Waarden gestandaardiseerd (lutum ${fmt(t.lutum)} %, org. stof ${fmt(t.om)} %). Daling per jaar = de gemiddelde daling omgerekend naar 1 jaar (proefduur ${nl(c.dur,c.dur%1?1:0)} jaar). Jaren = hoe lang het nog duurt van het gehalte na de proef tot de grens, als elk jaar hetzelfde percentage verdwijnt. 2× LN-grens = 2× LN, of Wonen als die lager is. Ruwe schatting: in het veld gaat het meestal trager dan in een potproef. Zonder controle zonder additief is niet te zeggen welk deel van het effect van de irrigatie en welk van het additief komt.</p>
+ ${t.note?`<p class="small" style="margin:6px 0 0"><b>Opmerking:</b> ${h(t.note)}</p>`:''}
+ ${owner?`<details><summary>${R.product||R.note?'Conclusie en instellingen aanpassen':'Conclusie voor Nortier schrijven'}</summary><div class="form">
+  <label>Duur van de proef (jaar)<input id="ry-${h(t.id)}" inputmode="decimal" value="${h(t.years??1)}"></label><label>Haalbaar als binnen (jaar)<input id="rh-${h(t.id)}" inputmode="decimal" value="${h(t.horizon??5)}"></label>
+  <label>Datum proef<input type="date" id="rdt-${h(t.id)}" value="${h(t.date||'')}"></label>
+  <label>Product (optioneel)<input id="rp-${h(t.id)}" value="${h(R.product||'')}" placeholder="bv. additief X"></label><label>Dosis<input id="rd-${h(t.id)}" value="${h(R.dose||'')}"></label><label>Hoe toedienen<input id="rm-${h(t.id)}" value="${h(R.method||'')}" placeholder="bv. irrigeren met additief, 2× per week"></label></div>
+  <label style="margin-top:8px">Conclusie<textarea id="rn-${h(t.id)}">${h(R.note||'')}</textarea></label><input type="hidden" id="rb-${h(t.id)}" value="lower">
+  <div class="row" style="margin-top:8px"><button data-act="saveReco" data-id="${h(t.id)}">Bewaren</button></div></details>`:''}</div>`}
+function vTrial(t){if(t.design==='prepost')return vPrePost(t);const c=trialCalc(t);if(!c)return'';const best=c.rank[0],R=t.reco||{},higher=t.better==='higher';
+ const mx=Math.max(10,...c.rank.map(x=>Math.abs(x.avg)));
+ return`<div class="card"><div class="row" style="justify-content:space-between"><b style="font-size:17px">${h(t.name)}</b><span class="small mute">${t.date?dtxt(t.date)+' · ':''}${h(t.medium||'')} · beter = ${higher?'hoger dan controle':'lager dan controle'}</span></div>
+ ${R.product?`<div class="reco"><span class="small" style="font-weight:700;color:var(--g)">ADVIES ECO-GENX</span><b class="big">Voeg ${h(R.product)} toe – dosis ${h(R.dose||'zie toelichting')}</b>${R.method?`<p style="margin:4px 0 0">${h(R.method)}</p>`:''}${R.note?`<p class="small" style="margin:4px 0 0">${h(R.note)}</p>`:''}</div>`
+ :`<p style="margin:8px 0">Beste resultaat in deze proef: <b>${h(best.r.name)}</b> (gemiddeld ${Math.round(best.avg)}% ${higher?'meer':'minder'} dan de controle). <span class="mute">Eco-GenX heeft nog geen product en dosis gekozen.</span></p>`}
+ <p class="small mute" style="margin:10px 0 4px">Gemiddeld effect t.o.v. de controle, over ${h(c.keys.map(lab).join(', '))}:</p>
+ ${c.rank.map(x=>`<div class="hbar"><span>${h(x.r.name)}${x===best?' <span class="tag">beste</span>':''}</span><div class="tr"><i style="width:${Math.max(0,x.avg)/mx*100}%;background:${x===best?'var(--g)':x.avg>0?'var(--teal)':'var(--r)'}"></i></div><b style="text-align:right">${x.avg>0?'+':''}${Math.round(x.avg)}%</b></div>`).join('')}
+ <details style="margin-top:6px"><summary>Alle cijfers per stof</summary><div class="scroll"><table><thead><tr><th>Behandeling</th>${c.keys.map(k=>`<th class="num">${h(lab(k))}</th>`).join('')}</tr></thead><tbody>
+ <tr><td>${h(c.ctl.name)} <span class="tag">controle</span></td>${c.keys.map(k=>`<td class="num">${fmt(c.ctl.vals[k])}</td>`).join('')}</tr>
+ ${c.rows.map(x=>`<tr><td>${h(x.r.name)}</td>${c.keys.map(k=>{const e=x.e[k];return`<td class="num">${fmt(x.r.vals[k])}<br>${e==null?'':`<span class="pill P-${e>5?'green':e<-5?'red':'grey'}">${e>0?'+':''}${Math.round(e)}%</span>`}${c.best[k]===x.r.name?' <span class="tag">beste '+h(lab(k))+'</span>':''}</td>`}).join('')}</tr>`).join('')}
+ </tbody></table></div><p class="small mute">+% = beter dan de controle.</p></details>
+ ${owner?`<details><summary>${R.product?'Advies aanpassen':'Kies het advies voor Nortier'}</summary><div class="form">
+  <label>Gekozen behandeling<select data-tf="pick" data-id="${h(t.id)}">${c.rows.map(x=>`<option ${R.pick===x.r.name?'selected':''}>${h(x.r.name)}</option>`).join('')}</select></label>
+  <label>Product (voor Nortier)<input id="rp-${h(t.id)}" value="${h(R.product||'')}" placeholder="bv. zeoliet (merk X)"></label>
+  <label>Dosis<input id="rd-${h(t.id)}" value="${h(R.dose||'')}" placeholder="bv. 3% = 30 kg per ton grond"></label>
+  <label>Hoe toedienen<input id="rm-${h(t.id)}" value="${h(R.method||'')}" placeholder="bv. inmengen bij aanleg van de hoop"></label></div>
+  <label style="margin-top:8px">Toelichting<textarea id="rn-${h(t.id)}">${h(R.note||'')}</textarea></label>
+  <label style="margin-top:8px">Wat is beter?<select id="rb-${h(t.id)}"><option value="lower" ${!higher?'selected':''}>Lager dan controle (gehalte daalt)</option><option value="higher" ${higher?'selected':''}>Hoger dan controle (plant neemt meer op)</option></select></label>
+  <div class="row" style="margin-top:8px"><button data-act="saveReco" data-id="${h(t.id)}">Advies bewaren</button><button class="ghost" data-act="delT" data-id="${h(t.id)}">Potproef verwijderen</button></div></details>`:''}</div>`}
+
+function batchForm(b){b=b||{};const f=(id,l,v,t='text')=>`<label>${l}<input id="${id}" type="${t}" value="${h(v??'')}"></label>`;
+ const sel=(id,l,opts,v)=>`<label>${l}<select id="${id}">${opts.map(o=>`<option ${o===v?'selected':''}>${h(o)}</option>`).join('')}</select></label>`;
+ return`<div class="form" style="margin-top:8px">${f('fVak','Ligt nu in (vak)',b.vak)}${f('fLeg','Andere / oude namen (met komma)',(b.legacy||[]).join(', '))}${f('fLab','Labo- / projectnr.',b.labRef)}${f('fInt','Datum intake (T0)',b.intake,'date')}
+ ${f('fOri','Herkomst van de grond',b.origin)}${f('fVol','Volume (m³)',b.volume,'number')}${f('fMas','Massa (ton ds)',b.mass,'number')}${f('fSoil','Bodemtype / textuur',b.soilType)}
+ ${f('fPh','pH',b.ph,'number')}${sel('fSt','Status',STATUS,b.status||'Intake')}${sel('fOut','Uitkomst fytoremediatie',OUTCOME,b.outcome||'Niet gestart')}${f('fTr','Gebruikte behandeling (planten, additief)',b.treatment)}</div>
+ <label style="margin-top:8px">Opmerkingen<textarea id="fNo">${h(b.notes||'')}</textarea></label>`}
+function readBatchForm(){const g=i=>$('#'+i)?.value.trim();return{vak:g('fVak'),legacy:g('fLeg')?g('fLeg').split(',').map(s=>s.trim()).filter(Boolean):[],labRef:g('fLab'),intake:g('fInt'),origin:g('fOri'),volume:num(g('fVol')),mass:num(g('fMas')),soilType:g('fSoil'),ph:num(g('fPh')),status:g('fSt'),outcome:g('fOut'),treatment:g('fTr'),notes:g('fNo')}}
+
+/* ---------- opladen ---------- */
+function vUpload(){const bs=S.batches.slice().sort((a,b)=>b.id.localeCompare(a.id));const m0=up.samples[0].matrix;const keys=m0==='plant'?PLANT:m0==='leaching'?Object.keys(up.samples[0].vals):PAR.map(p=>p.k);
+ const MAT={soil:'bodem',plant:'plant',leaching:'uitloging'};
+ return`<h2>Een labrapport opladen</h2>
+ <p class="mute" style="margin-top:-6px">Toetsingsheet, Eurofins-certificaat (AP04) of BDB-certificaat (plant). De cijfers kunnen automatisch gelezen worden – kijk ze altijd na voor u bewaart.</p>
+ ${!canWrite?'<div class="note">U kunt het register bekijken maar geen gegevens toevoegen. Vraag Eco-GenX om bewerkrechten.</div>':''}
+ <div class="card"><b>1 · Het bestand</b>
+  <label class="drop" style="display:block;margin-top:8px;cursor:pointer"><input id="upF" type="file" accept="application/pdf" style="display:none">${up.file?`<b>${h(up.file.name)}</b> <span class="mute">(${Math.round(up.file.size/1024)} kB) – klik om te wijzigen</span>`:'Sleep een pdf hierheen of klik om te kiezen'}</label>
+  <div class="form" style="margin-top:10px"><label>Soort rapport<select id="upK">${Object.entries(DOCK).map(([k,v])=>`<option value="${k}" ${up.kind===k?'selected':''}>${h(v)}</option>`).join('')}</select></label>
+  <label>Partij<select id="upB"><option value="">— kies —</option><option value="__new" ${up.batch==='__new'?'selected':''}>+ Nieuwe partij (${h(nextCode())})</option>${bs.map(b=>`<option value="${h(b.id)}" ${up.batch===b.id?'selected':''}>${h(b.id)} · ${h(b.vak||'')} ${b.legacy?.[0]?'('+h(b.legacy[0])+')':''}</option>`).join('')}</select></label>
+  ${up.batch==='__new'?`<label>Vak<input id="upV" value="${h(up.newVak)}" placeholder="Vak 7"></label>`:''}</div>
+  <div class="row" style="margin-top:12px">${sample?`<button id="upRead" ${!up.file||up.busy?'disabled':''}>${up.busy?'Bezig met lezen…':'Cijfers automatisch lezen'}</button>`:''}<button class="ghost" id="upMan">Zelf invullen</button><span class="small mute">${h(up.msg)}</span></div></div>
+ ${up.step>=2?`<div class="card"><b>2 · Cijfers nakijken</b> <span class="small mute">Waarden zoals op het rapport. Vink “&lt;” aan als de waarde onder de detectielimiet ligt. De gestandaardiseerde waarde (“Gest. waarde” op de Toetsingsheet) komt in het tweede vakje; leeg laten = de app rekent ze zelf uit met lutum en organische stof.</span>
+  <div class="form" style="margin-top:8px"><label>Datum staalname<input id="u_date" type="date" value="${h(up.date)}"></label><label>Fase<select id="u_stage">${STAGES.map(s=>`<option ${up.stage===s?'selected':''}>${h(s)}</option>`).join('')}</select></label>
+  <label>Labo-referentie<input id="u_lab" value="${h(up.lab)}"></label><label>Lutum (%)<input id="u_lutum" inputmode="decimal" value="${h(up.lutum)}"></label><label>Organische stof (%)<input id="u_om" inputmode="decimal" value="${h(up.om)}"></label><label>pH<input id="u_ph" inputmode="decimal" value="${h(up.ph)}"></label></div>
+  <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Parameter</th>${up.samples.map((s,i)=>`<th><input data-sn="${i}" value="${h(s.name)}" placeholder="Staal ${i+1}" style="min-width:130px"><select data-sm="${i}" style="margin-top:4px">${Object.entries(MAT).map(([k,v])=>`<option value="${k}" ${s.matrix===k?'selected':''}>${v}</option>`).join('')}</select></th>`).join('')}<th><button class="ghost" id="addS" style="min-height:36px">+ staal</button></th></tr></thead><tbody>
+  ${keys.map(k=>`<tr><td><b>${h(lab(k))}</b> <span class="small mute">${h(P(k)?.u||(P(k)?'mg/kg':''))}</span></td>${up.samples.map((s,i)=>{const x=s.vals[k]||{};return`<td><div class="row" style="flex-wrap:nowrap;gap:4px"><label class="small" style="display:flex;align-items:center;gap:2px"><input type="checkbox" data-lt="${i}|${h(k)}" ${x.lt?'checked':''} style="width:18px;min-height:18px">&lt;</label><input data-m="${i}|${h(k)}" inputmode="decimal" value="${h(x.m??'')}" placeholder="gemeten" style="width:90px">${s.matrix==='soil'&&P(k)?`<input data-s="${i}|${h(k)}" inputmode="decimal" value="${h(x.s??'')}" placeholder="gest." style="width:80px">`:''}</div></td>`}).join('')}<td></td></tr>`).join('')}
+  </tbody></table></div>
+  ${owner?`<label class="row" style="margin-top:10px;color:var(--ink);font-size:15px"><input type="checkbox" id="u_ver" ${up.verified?'checked':''} style="width:20px;min-height:20px"> Ik heb deze cijfers nagekeken met de pdf</label>`:''}
+  ${up.batch==='__new'?`<p class="small mute">Er wordt een nieuwe partij <b>${h(nextCode(up.date?.slice(0,4)))}</b> aangemaakt.</p>`:''}
+  <div class="row" style="margin-top:10px"><button id="upSave" ${up.busy?'disabled':''}>Bewaren in het register</button><button class="ghost" id="upReset">Annuleren</button></div></div>`:''}`}
+
+async function pdfText(file){const L=await import(new URL('lib/pdf.min.js',location.href).href);L.GlobalWorkerOptions.workerSrc=new URL('lib/pdf.worker.min.js',location.href).href;
+ const doc=await L.getDocument({data:await file.arrayBuffer()}).promise;let out='';
+ for(let i=1;i<=Math.min(doc.numPages,8);i++){const pg=await doc.getPage(i);const tc=await pg.getTextContent();const lines={};
+  for(const it of tc.items){const y=Math.round(it.transform[5]/3);(lines[y]=lines[y]||[]).push(it)}
+  out+=`\n--- page ${i} ---\n`+Object.keys(lines).sort((a,b)=>b-a).map(y=>lines[y].sort((a,b)=>a.transform[4]-b.transform[4]).map(t=>t.str).join(' ')).join('\n')}
+ return out.slice(0,60000)}
+async function autoRead(){if(!up.file)return;up.busy=true;up.msg='Pdf wordt gelezen…';render();
+ try{const txt=await pdfText(up.file);up.msg='Claude zoekt de cijfers…';render();
+  const prompt=`You extract soil and plant lab results from a Dutch/Belgian lab report (text below, extracted from a PDF; columns may be misaligned).
+Return ONLY JSON: {"kind":"toetsing"|"eurofins"|"bdb"|"leaching"|"other","date":"YYYY-MM-DD sampling date (else report date)","lab":"certificate or project number","vakHint":"any vak/partij name","lutum":number|null,"om":number|null,"ph":number|null,"samples":[{"name":"sample description","matrix":"soil"|"plant"|"leaching","values":{"KEY":{"m":number,"lt":boolean,"s":number|null}}}]}
+KEY for soil: Cd Co Cr Cu Hg Pb Mo Ni Zn As Ba PAH (PAK 10 sum) PCB (sum 7) OIL (mineral oil total C10-C40) PFOS PFOA PFAS (µg/kg). For plant: Cu Zn As Cd Cr Pb Ni Hg. For leaching (uitloog): use element symbols or anion names as KEY.
+m = measured value as printed (decimal comma -> dot). lt = true when printed with "<". s = standardised value ("Gest. Waarde" column on a Toetsingsheet), else null.
+"Toetsingsheet" = sheet with columns mm, Gest. Waarde, LN, W, I. "BDB"/Bodemkundige Dienst crop report = plant. Eurofins analysecertificaat = eurofins (if it also has Uitloogonderzoek, add a separate sample with matrix "leaching"). One entry per sample column (e.g. MM1, MM2). Omit parameters that are not on the report.
+
+REPORT TEXT:
+${txt}`;
+  const r=await sample.json(prompt,{modelTier:'default'});
+  if(!r||!Array.isArray(r.samples))throw{code:'invalid_json'};
+  Object.assign(up,{step:2,kind:DOCK[r.kind]?r.kind:up.kind,date:r.date||'',lab:r.lab||'',lutum:r.lutum??'',om:r.om??'',ph:r.ph??'',
+   samples:r.samples.map(s=>({name:String(s.name||''),matrix:['soil','plant','leaching'].includes(s.matrix)?s.matrix:'soil',vals:Object.fromEntries(Object.entries(s.values||{}).map(([k,x])=>[String(k),{m:num(x?.m),lt:!!x?.lt,s:num(x?.s)}]))}))});
+  if(!up.samples.length)up.samples=[{name:'',matrix:'soil',vals:{}}];
+  if(!up.batch&&r.vakHint){const m=String(r.vakHint).match(/(?:vak|partij)\s*(\d+)/i);const b=m&&S.batches.filter(b=>(b.vak||'').toLowerCase().replace(/\s/g,'')==='vak'+m[1]).sort((a,b)=>b.id.localeCompare(a.id))[0];if(b)up.batch=b.id}
+  up.msg=`${up.samples.length} staal/stalen gelezen${r.vakHint?' – rapport vermeldt “'+r.vakHint+'”':''}. Kijk elke waarde na.`}
+ catch(e){up.msg=e&&e.code==='not_granted'?'Automatisch lezen werd niet toegestaan – vul de cijfers zelf in.':'Deze pdf kon niet automatisch gelezen worden ('+(e?.code||e?.message||'fout')+'). Vul de cijfers zelf in.';up.step=2}
+ up.busy=false;render()}
+async function saveUpload(){if(!up.batch){toast('Kies eerst een partij');return}if(!up.date){toast('Vul de datum van de staalname in, zodat het verloop over de jaren klopt.');return}
+ up.busy=true;render();let bid=up.batch;
+ if(bid==='__new'){bid=nextCode(up.date.slice(0,4));if(!await put('batches',bid,{vak:up.newVak||'',legacy:[],intake:up.date,status:'Intake',outcome:'Niet gestart',createdAt:today()})){up.busy=false;render();return}}
+ let assetId=null;if(up.file&&assets){try{assetId=(await assets.upload(up.file)).id}catch(e){toast('De pdf kon niet bewaard worden ('+(e.code||'fout')+'); de cijfers wel.')}}
+ const docId=newId();await put('docs',docId,{batchId:bid,kind:up.kind,filename:up.file?.name||'(zelf ingevuld)',assetId,date:up.date,lab:up.lab,uploadedAt:today(),uploadedTs:nowIso(),by:uid||''});
+ for(const s of up.samples){const vals={};for(const[k,x]of Object.entries(s.vals))if(x.m!=null||x.s!=null)vals[k]={m:x.m,lt:!!x.lt,s:x.s??null};if(!Object.keys(vals).length)continue;
+  await put('analyses',newId(),{batchId:bid,docId,date:up.date,stage:up.stage,matrix:s.matrix,sample:s.name,lab:up.lab,lutum:num(up.lutum),om:num(up.om),ph:num(up.ph),values:vals,verified:owner&&up.verified,createdAt:today()})}
+ up=blankUp();toast('Bewaard bij '+bid);location.hash='b-'+bid}
+
+/* ---------- opvolging ---------- */
+function reminders(){const out=[],now=today(),Y=+now.slice(0,4);
+ for(const b of S.batches){if(['Vrijgegeven voor hergebruik','Afgekeurd / andere route'].includes(b.status))continue;
+  const laid=S.followups.filter(f=>f.batchId===b.id&&f.type===FT.laid).map(f=>f.date).sort()[0];if(!laid)continue;
+  const fu=S.followups.filter(f=>f.batchId===b.id),y0=+laid.slice(0,4);
+  const has=(type,a,z)=>fu.some(f=>f.type===type&&f.date>=a&&f.date<=z)||S.analyses.some(x=>x.batchId===b.id&&(type===FT.psample?x.matrix==='plant':x.matrix==='soil')&&x.date>=a&&x.date<=z);
+  for(let y=y0;y<=Y+1;y++){
+   const w=[[`${y}-06-01`,`${y}-07-31`,'Plantstaal (zomer)',FT.psample,'juni–juli '+y],[`${y}-09-01`,`${y}-10-31`,'Plantstaal (najaar)',FT.psample,'sept–okt '+y]];
+   if(y>y0){const an=y+laid.slice(4),d=new Date(an+'T12:00');w.push([new Date(d-30*864e5).toISOString().slice(0,10),new Date(+d+30*864e5).toISOString().slice(0,10),'Bodemstaal AP04 (jaarlijks)',FT.soil,'rond '+dtxt(an)])}
+   for(const[a,z,title,type,when]of w){if(z<laid)continue;const done=has(type,a,z);const state=done?'done':z<now?'overdue':a<=now?'due':a<=plusDays(60)?'soon':'later';
+    if(state==='done'&&z<plusDays(-120))continue;if(state==='overdue'&&z<`${Y-1}-01-01`)continue;out.push({batchId:b.id,vak:b.vak,title,when,state,start:a})}}}
+ for(const t of S.tasks)out.push({batchId:t.batchId,vak:(S.batches.find(b=>b.id===t.batchId)||{}).vak,title:t.title,when:dtxt(t.due),state:t.done?'done':t.due<now?'overdue':t.due<=plusDays(30)?'due':'soon',start:t.due,task:t.id});
+ const o={overdue:0,due:1,soon:2,later:3,done:4};return out.sort((a,b)=>o[a.state]-o[b.state]||a.start.localeCompare(b.start))}
+function vAgenda(){const rs=reminders().filter(r=>r.state!=='later');const bs=S.batches.slice().sort((a,b)=>b.id.localeCompare(a.id));
+ const recent=S.followups.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,25);const ST={overdue:['red','te laat'],due:['amber','nu doen'],soon:['grey','binnenkort'],done:['green','gedaan']};
+ return`<h2>Opvolging &amp; herinneringen</h2>
+ <div class="grid2"><div class="card"><b>Wat moet er gebeuren?</b>${rs.length?`<table class="stack" style="margin-top:6px"><thead><tr><th>Status</th><th>Hoop</th><th>Taak</th><th>Wanneer</th><th></th></tr></thead><tbody>${rs.map(r=>`<tr><td><span class="pill P-${ST[r.state][0]}">${ST[r.state][1]}</span></td><td><a href="#b-${h(r.batchId)}">${h(r.batchId)}</a> <span class="small mute">${h(r.vak||'')}</span></td><td>${h(r.title)}</td><td class="small">${h(r.when)}</td><td>${r.task&&r.state!=='done'&&canWrite?`<button class="ghost" data-act="taskDone" data-id="${h(r.task)}" style="min-height:34px">Gedaan</button>`:''}</td></tr>`).join('')}</tbody></table>`:`<p class="mute">Niets te doen. Herinneringen verschijnen zodra “${FT.laid}” genoteerd is voor een hoop.</p>`}
+ <p class="small mute">Vanzelf: elk jaar een bodemstaal (AP04) rond de datum waarop de hoop werd aangelegd; plantstalen in juni–juli en sept–okt. Een herinnering wordt groen zodra het staal genoteerd is of de analyse opgeladen.</p>
+ ${canWrite?`<details><summary>+ Eigen herinnering toevoegen</summary><div class="form"><label>Hoop<select id="tkB">${bs.map(b=>`<option value="${h(b.id)}">${h(b.id)} · ${h(b.vak||'')}</option>`).join('')}</select></label><label>Tegen<input id="tkD" type="date"></label><label>Wat<input id="tkT" placeholder="Extra AP04-staal hopen x, y, z"></label></div><button style="margin-top:8px" data-act="addTask">Herinnering toevoegen</button></details>`:''}</div>
+ <div class="card"><b>Opvolging noteren</b>${canWrite?`<div class="form" style="margin-top:8px"><label>Hoop<select id="fuB">${bs.map(b=>`<option value="${h(b.id)}" ${S.logFor===b.id?'selected':''}>${h(b.id)} · ${h(b.vak||'')}</option>`).join('')}</select></label>
+ <label>Wat<select id="fuT">${Object.values(FT).map(t=>`<option>${h(t)}</option>`).join('')}</select></label><label>Datum<input id="fuD" type="date" value="${today()}"></label>
+ <label>Planten / soort stek<input id="fuSp" placeholder="wilgenstekken, 4/m²"></label><label>Additief<input id="fuAd" placeholder="bv. zeoliet, surfactant"></label><label>Dosis<input id="fuDo" placeholder="kg/m³ of %"></label><label>Debiet water + additief<input id="fuFl" placeholder="L/u of L/dag"></label></div>
+ <label style="margin-top:8px">Opmerkingen<textarea id="fuNo"></textarea></label><button style="margin-top:8px" data-act="addFu">Bewaren</button>`:'<p class="mute">U kunt alleen kijken.</p>'}</div></div>
+ <h3>Open acties tussen Eco-GenX en Nortier</h3><div class="card">${(()=>{const open=S.actions.filter(a=>a.status!=='done').sort((a,b)=>(a.to===ROLE()?0:1)-(b.to===ROLE()?0:1)||(a.created||'').localeCompare(b.created||''));
+  return open.length?open.map(a=>`<label class="act"><input type="checkbox" data-act="toggleAct" data-id="${h(a.id)}" ${canWrite?'':'disabled'}><span><b>${h(a.title)}</b> – <a href="#b-${h(a.batchId)}">${h(a.batchId)}</a><br><span class="small mute">voor ${a.to==='eco'?'Eco-GenX':'Nortier'} · gevraagd ${h(dtxt((a.created||'').slice(0,10)))}</span></span></label>`).join(''):'<p class="mute small" style="margin:0">Geen open acties.</p>'})()}</div>
+ <h3>Laatste notities</h3><div class="card scroll" style="padding:6px 10px"><table class="stack"><thead><tr><th>Datum</th><th>Hoop</th><th>Wat</th><th>Details</th><th></th></tr></thead><tbody>${recent.map(f=>`<tr><td>${dtxt(f.date)}</td><td><a href="#b-${h(f.batchId)}">${h(f.batchId)}</a></td><td>${h(f.type)}</td><td class="small">${h(fuDetails(f))}</td><td>${canWrite?`<button class="ghost" data-act="delFu" data-id="${h(f.id)}" style="min-height:34px">Verwijderen</button>`:''}</td></tr>`).join('')||'<tr><td colspan="5" class="mute">Nog niets genoteerd.</td></tr>'}</tbody></table></div>`}
+
+/* ---------- vergelijken ---------- */
+function feat(id){const b=S.batches.find(x=>x.id===id),r=soilRounds(id);const t0=r[0];if(!t0)return null;const a=S.analyses.find(x=>x.id===t0.ids[0])||{};
+ const f={lutum:a.lutum,om:a.om,ph:b?.ph??a.ph};for(const p of norms())if(!p.info&&t0.vals[p.k]!=null)f[p.k]=Math.log10(Math.max(t0.vals[p.k],p.ln/20)/p.ln);return f}
+function similar(id){const fa=feat(id);if(!fa)return[];const sc={lutum:10,om:4,ph:2};const out=[];
+ for(const b of S.batches){if(b.id===id)continue;const fb=feat(b.id);if(!fb)continue;let d=0,n=0,np=0;
+  for(const k in fa){if(fa[k]==null||fb[k]==null)continue;n++;if(sc[k])d+=Math.min(1,Math.abs(fa[k]-fb[k])/sc[k]);else{np++;d+=1.5*Math.min(1,Math.abs(fa[k]-fb[k]))}}
+  if(n<3||np<1)continue;out.push({b,sim:Math.round(Math.max(0,1-d/(n+np*.5))*100)})}
+ return out.sort((a,b)=>b.sim-a.sim)}
+const CMPP=['Cr','Zn','Cu','Pb','Ni','PAH','OIL','PCB'];
+function vCompare(){const ref=S.cmp||'',F=S.cf,N=norms().filter(p=>CMPP.includes(p.k));const sims=ref?Object.fromEntries(similar(ref).map(s=>[s.b.id,s.sim])):{};
+ let rows=S.batches.map(b=>{const st=batchState(b),t0=st.rounds[0],a=t0?S.analyses.find(x=>x.id===t0.ids[0]):null,rc=recoOf(b.id);
+  return{b,st,t0,a,rc,sim:b.id===ref?101:sims[b.id],x:Object.fromEntries(N.map(p=>[p.k,t0?.vals[p.k]!=null?t0.vals[p.k]/p.ln:null]))}});
+ const q=(F.q||'').toLowerCase();
+ rows=rows.filter(r=>(!F.c||r.st.c===F.c)&&(!F.o||r.b.outcome===F.o)&&(!F.over||(r.x[F.over]??0)>1)&&(!F.y||(r.b.intake||'').startsWith(F.y))&&(!F.rec||r.rc)&&(!q||[r.b.id,r.b.vak,(r.b.legacy||[]).join(' '),r.b.treatment,r.rc?.reco.product].join(' ').toLowerCase().includes(q)));
+ const ord={dark:0,red:1,amber:2,grey:3,green:4};const K=S.sortK,D=S.sortD;
+ const val=r=>K==='code'?r.b.id:K==='sim'?(r.sim??-1):K==='c'?ord[r.st.c]:K==='lutum'?r.a?.lutum:K==='om'?r.a?.om:K==='out'?r.b.outcome||'':K==='vak'?+(String(r.b.vak).match(/\d+/)||[1e9])[0]:r.x[K];
+ rows.sort((x,y)=>{const a=val(x),b=val(y);if(a==null&&b==null)return 0;if(a==null)return 1;if(b==null)return-1;return(a<b?-1:a>b?1:0)*D});
+ const years=[...new Set(S.batches.map(b=>(b.intake||'').slice(0,4)).filter(Boolean))].sort();
+ const th=(k,l,cl='')=>`<th class="sort ${cl}" data-sort="${k}">${l}${K===k?(D>0?' ▲':' ▼'):''}</th>`;
+ return`<h2>Partijen vergelijken</h2><p class="mute" style="margin-top:-6px">Startwaarden (T0, gestandaardiseerd) t.o.v. LN. Kies een referentiepartij om de andere te rangschikken op gelijkenis – en zie wat toen werkte. Klik op een kolomtitel om te sorteren.</p>
+ <div class="card"><div class="form">
+  <label>Rangschik volgens gelijkenis met<select id="cmpB"><option value="">— geen referentie —</option>${S.batches.map(b=>`<option value="${h(b.id)}" ${ref===b.id?'selected':''}>${h(b.id)} · ${h(b.vak||'')}</option>`).join('')}</select></label>
+  <label>Zoeken<input id="cfq" value="${h(F.q||'')}" placeholder="code, vak, behandeling…"></label>
+  <label>Oordeel<select data-cf="c"><option value="">Alle</option>${Object.entries(LBL).map(([k,v])=>`<option value="${k}" ${F.c===k?'selected':''}>${v}</option>`).join('')}</select></label>
+  <label>Uitkomst fyto<select data-cf="o"><option value="">Alle</option>${OUTCOME.map(o=>`<option ${F.o===o?'selected':''}>${h(o)}</option>`).join('')}</select></label>
+  <label>Te hoog voor (boven LN)<select data-cf="over"><option value="">Geen filter</option>${N.map(p=>`<option value="${p.k}" ${F.over===p.k?'selected':''}>${h(p.n)}</option>`).join('')}</select></label>
+  <label>Intakejaar<select data-cf="y"><option value="">Alle</option>${years.map(y=>`<option ${F.y===y?'selected':''}>${y}</option>`).join('')}</select></label></div>
+  <div class="row" style="margin-top:8px"><label class="row" style="color:var(--ink);font-size:15px"><input type="checkbox" data-cf="rec" ${F.rec?'checked':''} style="width:20px;min-height:20px"> Alleen partijen met een behandeladvies</label>${Object.values(F).some(Boolean)?'<button class="ghost" data-act="cfReset" style="min-height:36px">Filters wissen</button>':''}<span class="small mute">${rows.length} van ${S.batches.length} partijen</span></div></div>
+ <div class="card scroll" style="padding:6px 10px"><table><thead><tr><th class="num">#</th>${th('code','Partij')}${th('vak','Vak')}${ref?th('sim','Gelijkenis','num'):''}${th('c','Oordeel')}${th('lutum','Lutum','num')}${th('om','OS','num')}${N.map(p=>th(p.k,`${h(lab(p.k))}<br><span class="small">×LN</span>`,'num')).join('')}${th('out','Uitkomst / wat werkte')}</tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr ${r.b.id===ref?'style="background:var(--nbg)"':''}><td class="num mute">${i+1}</td><td style="white-space:nowrap"><span class="lamp L-${r.st.c}"></span> <a href="#b-${h(r.b.id)}">${h(r.b.id)}</a></td><td>${h(r.b.vak||'')}</td>${ref?`<td class="num">${r.b.id===ref?'referentie':r.sim!=null?r.sim+'%':'–'}</td>`:''}<td><span class="pill P-${r.st.c}">${SHORT[r.st.c]}</span></td>
+ <td class="num">${fmt(r.a?.lutum)}</td><td class="num">${fmt(r.a?.om)}</td>${N.map(p=>{const v=r.x[p.k];return`<td class="num">${v!=null?`<span class="pill P-${cls(p,v*p.ln)}">${nl(v,1)}</span>`:'<span class="mute">–</span>'}</td>`}).join('')}
+ <td class="small">${h(r.b.outcome||'–')}${r.rc?`<br><b>${h(r.rc.reco.product)}</b> ${h(r.rc.reco.dose||'')}`:r.b.treatment?'<br><span class="mute">'+h(r.b.treatment)+'</span>':''}</td></tr>`).join('')||'<tr><td colspan="14" class="mute">Geen partijen met deze filters.</td></tr>'}</tbody></table></div>
+ <p class="small mute">Gelijkenis = hoe dicht lutum, organische stof, pH en het vervuilingspatroon bij de start liggen (minstens 3 gedeelde waarden, waarvan 1 vervuiling). Het toont welke eerdere partij de beste referentie is – geen garantie dat dezelfde behandeling werkt.</p>`}
+
+/* ---------- info ---------- */
+function vInfo(){const N=norms();return`<h2>Normen &amp; uitleg</h2>
+ <div class="grid2"><div class="card"><b>Naam van een partij</b><p>Elke partij krijgt één vaste code: <b>GBZ-JJ-NNN</b></p>
+ <ul><li><b>GBZ</b> – Grondbank Zeeuws-Vlaanderen (Nortier)</li><li><b>JJ</b> – jaar van de intake (T0-staal)</li><li><b>NNN</b> – volgnummer in dat jaar, nooit opnieuw gebruikt</li></ul>
+ <p>Het <b>vak</b> is alleen waar de hoop nu ligt. Verhuist de grond, dan past u het vak aan – de code en de geschiedenis blijven. Oude namen (VAK5-2025, “vak 1 12-5-2026 570”) blijven bewaard en zijn doorzoekbaar.</p>
+ <p class="small mute">Voorbeeld: VAK5-2025 → GBZ-25-001 · vak 1 2026 (labonr. 570) → GBZ-26-001.</p></div>
+ <div class="card"><b>Hoe het oordeel werkt</b><p style="margin:6px 0">Waarden worden eerst gestandaardiseerd op lutum en organische stof, zoals op de Toetsingsheet. Daarna krijgt elke stof een kleur:</p>
+ <table><tbody><tr><td><span class="pill P-green">${PCL.green}</span></td><td class="small">tot LN (Landbouw/Natuur)</td></tr>
+ <tr><td><span class="pill P-lime">${PCL.lime}</span></td><td class="small">boven LN, maar ≤ 2× LN en niet boven Wonen. Mag voor hoogstens 2 stoffen.</td></tr>
+ <tr><td><span class="pill P-amber">Wonen</span></td><td class="small">tot de waarde Wonen (W)</td></tr>
+ <tr><td><span class="pill P-red">Industrie</span></td><td class="small">tot de waarde Industrie (I)</td></tr>
+ <tr><td><span class="pill P-dark">&gt; Industrie</span></td><td class="small">boven Industrie: niet toepasbaar</td></tr></tbody></table>
+ <p style="margin:8px 0 0">De partij krijgt de kleur van de slechtste stof. <b>Partij OK</b> = alles groen, of hoogstens 2 stoffen geelgroen. Bij 3 of meer geelgroene stoffen valt de partij in klasse Wonen.</p>
+ <p class="small mute" style="margin:6px 0 0">Het verkeerslicht toont altijd de klasse. De beslissing en het advies van Eco-GenX staan eronder, bij “Wat moet Nortier nu doen?”.</p></div></div>
+ <h3>Normen (mg/kg ds, PFAS µg/kg ds)</h3><div class="card scroll" style="padding:6px 10px"><table><thead><tr><th>Parameter</th><th class="num">LN (Landbouw/Natuur)</th><th class="num">2× LN</th><th class="num">Wonen</th><th class="num">Industrie</th></tr></thead><tbody>
+ ${N.map(p=>`<tr><td><b>${h(lab(p.k))}</b> <span class="small mute">${h(p.n)}</span></td><td class="num">${owner?`<input data-nk="${p.k}|ln" value="${p.ln}" style="width:90px;text-align:right">`:fmt(p.ln)}</td><td class="num mute">${fmt(2*p.ln)}</td><td class="num">${owner?`<input data-nk="${p.k}|w" value="${p.w}" style="width:90px;text-align:right">`:fmt(p.w)}</td><td class="num">${owner?`<input data-nk="${p.k}|i" value="${p.i}" style="width:90px;text-align:right">`:fmt(p.i)}</td></tr>`).join('')}</tbody></table>
+ ${owner?'<button data-act="saveNorms" style="margin:8px 0">Normen bewaren</button>':''}<p class="small mute">Waarden van de Toetsingsheets van Nortier (Bbk/Rbk). PFAS volgens het PFAS-handelingskader. Barium staat er enkel ter info, zoals op de Toetsingsheet.</p></div>
+ ${window.STATIC_MODE?`<h3>Gegevens bijwerken</h3><div class="card"><p style="margin-top:0">Deze site leest één Excel-bestand per partij uit de map <b>data</b> van het GitHub-repo (${S.static?.files?.length||0} bestanden). Zo werk je iets bij:</p><ol style="padding-left:18px"><li>Open het Excel-bestand van de partij, vul een kolom aan (nieuw staal, nieuw jaar) of pas het tabblad <b>Advies</b> aan.</li><li>Laad het bestand op in GitHub (map <b>data</b>, zelfde naam) en klik op <i>Commit changes</i>.</li><li>Nieuwe partij: voeg het bestand toe én zet de naam in <b>data/batches.json</b>.</li><li>Na ongeveer een minuut staat het op de site.</li></ol></div>`:''}
+ <h3>Exporteren</h3><div class="card"><p>Alles downloaden als één Excel-bestand met dezelfde tabbladen als het Eco-GenX-sjabloon (Batchdatabase, Meetreeksen, Behandelingen, Opvolging, Acties). Een rapport per partij (PDF of Excel, A4 staand) downloadt u op de pagina van die partij.</p>${downloads?'<button class="ghost" data-act="dlLongAll" style="margin-left:8px">Lange tabel alle partijen (Excel, voor Python)</button>':''}${downloads?'<button data-act="export">Excel downloaden (.xlsx)</button>':'<p class="mute">Downloaden kan niet in deze weergave.</p>'}</div>`}
+
+async function exportXlsx(){const hd=a=>a.map(v=>({v,s:1})),c=v=>v==null||v===''?'':typeof v==='number'?{v:+v.toPrecision(5),s:4}:{v:String(v),s:3};
+ const B=S.batches.map(b=>{const st=batchState(b),r=st.rounds[0],a=r?S.analyses.find(x=>x.id===r.ids[0]):{},rc=recoOf(b.id);return[b.id,(b.legacy||[]).join(', '),b.vak,b.origin,b.ph??a?.ph,a?.lutum,a?.om,b.volume,b.mass,b.intake,b.status,b.outcome,{v:LBL[st.c],s:XS[st.c]||3},rc?.reco.product||'',rc?.reco.dose||'',S.reviews[b.id]?.advice||'',...PAR.map(p=>r?.vals[p.k]??null),b.notes].map((v,i)=>i===12?v:c(v))});
+ const M=[];for(const a of S.analyses)for(const[k,x]of Object.entries(a.values||{}))M.push([a.batchId,a.stage,a.date,a.sample,a.matrix,lab(k),x.m,x.lt?'<':'',a.matrix==='soil'&&P(k)?sval(a,k):null,P(k)?.u||'mg/kg ds',a.lutum,a.om,a.lab,a.verified?'ja':'nee'].map(c));
+ const T=[];for(const t of S.trials)for(const r of t.rows||[])for(const[k,v]of Object.entries(r.vals))T.push([t.batchId,t.name,t.date,r.name,r.product||'',r.dose||'',lab(k),v,t.medium,t.reco?.pick===r.name?'ja':''].map(c));
+ const F=S.followups.map(f=>[f.batchId,f.date,f.type,f.species,f.additive,f.dosage,f.flow,f.notes].map(c));
+ const A=S.actions.map(a=>[a.batchId,(a.created||'').slice(0,10),a.title,a.to==='eco'?'Eco-GenX':'Nortier',a.status==='done'?'gedaan':'open',(a.done||'').slice(0,10)].map(c));
+ const data=xlsxBuild([{name:'Batchdatabase',rows:[hd(['Batch-ID','Oude namen','Partij / vak','Herkomst','pH','Lutum (%)','Org. stof (%)','Volume m³','Massa ton ds','Startdatum','Status','Uitkomst fyto','Klasse','Advies product','Advies dosis','Advies Eco-GenX',...PAR.map(p=>lab(p.k)+' (T0)'),'Opmerkingen']),...B]},
+  {name:'Meetreeksen',rows:[hd(['Batch-ID','Fase','Datum','Monster-ID','Matrix','Stof','Gemeten','<','Gestandaardiseerd','Eenheid','Lutum','OS','Lab ref','Nagekeken']),...M]},
+  {name:'Behandelingen',rows:[hd(['Batch-ID','Proef','Datum','Behandeling','Product','Dosis','Stof','Waarde','Medium','Gekozen']),...T]},
+  {name:'Opvolging',rows:[hd(['Batch-ID','Datum','Actie','Planten','Additief','Dosis','Debiet','Notities']),...F]},
+  {name:'Acties',rows:[hd(['Batch-ID','Gevraagd','Taak','Voor','Status','Gedaan op']),...A]}]);
+ await saveFile(`Nortier_partijen_${today()}.xlsx`,data)}
+
+/* ---------- grafiekje ---------- */
+function drawSparks(){document.querySelectorAll('svg.spark').forEach(s=>{const k=s.dataset.k,p=P(k),r=soilRounds(s.dataset.b).filter(r=>r.vals[k]!=null);const W=s.clientWidth||500,H=90,pad=24;
+ const mx=Math.max(2.2*p.ln,...r.map(x=>x.vals[k]))*1.05;const X=i=>r.length<2?W/2:pad+i*(W-2*pad)/(r.length-1),Y=v=>H-8-(v/mx)*(H-16);
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ s.innerHTML=`<line x1="0" x2="${W}" y1="${Y(p.ln)}" y2="${Y(p.ln)}" stroke="var(--g)" stroke-dasharray="4 4"/><text x="4" y="${Y(p.ln)-3}" font-size="11" fill="var(--g)">LN</text><line x1="0" x2="${W}" y1="${Y(2*p.ln)}" y2="${Y(2*p.ln)}" stroke="var(--y)" stroke-dasharray="4 4"/><text x="4" y="${Y(2*p.ln)-3}" font-size="11" fill="var(--y)">2× LN</text>${p.w!=null&&p.w<mx&&Math.abs(Y(p.w)-Y(2*p.ln))>12&&Math.abs(Y(p.w)-Y(p.ln))>12?`<line x1="0" x2="${W}" y1="${Y(p.w)}" y2="${Y(p.w)}" stroke="var(--a)" stroke-dasharray="2 4"/><text x="${W-60}" y="${Y(p.w)-3}" font-size="11" fill="var(--a)">Wonen</text>`:''}
+ <polyline fill="none" stroke="var(--teal)" stroke-width="2.5" points="${r.map((x,i)=>X(i)+','+Y(x.vals[k])).join(' ')}"/>${r.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.vals[k])}" r="5" fill="var(--${{green:'g',lime:'y',amber:'a',red:'r',dark:'k',grey:'n'}[cls(p,x.vals[k])]})" stroke="var(--card)" stroke-width="2"/>`).join('')}`})}
+
+/* ---------- gebeurtenissen ---------- */
+const main=$('#main');
+const keepFocus=(id)=>{const e=$('#'+id),pos=e.selectionStart;render();const n=$('#'+id);if(n){n.focus();n.setSelectionRange(pos,pos)}};
+main.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='q'){S.q=t.value;keepFocus('q');return}
+ if(t.id==='cfq'){S.cf.q=t.value;keepFocus('cfq');return}
+ if(t.id?.startsWith('u_')&&t.type!=='checkbox'){up[t.id.slice(2)]=t.value;return}
+ if(t.id==='upV')up.newVak=t.value;
+ const ds=t.dataset;if(ds.sn)up.samples[+ds.sn].name=t.value;
+ for(const f of['m','s']){if(ds[f]){const[i,k]=ds[f].split('|');const v=up.samples[+i].vals[k]=up.samples[+i].vals[k]||{};v[f]=num(t.value)}}
+ if(ds.lt){const[i,k]=ds.lt.split('|');(up.samples[+i].vals[k]=up.samples[+i].vals[k]||{}).lt=t.checked}});
+main.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='upF'){up.file=t.files[0]||null;up.msg='';render()}
+ if(t.id==='potFile'&&t.files[0]){const bid=t.dataset.id;(async()=>{try{const pt=parsePot(await xlsxRead(await t.files[0].arrayBuffer()));if(pt.batch&&pt.batch!==bid)toast(`Let op: sjabloon vermeldt ${pt.batch}, bewaard bij ${bid}`);
+  const nrep=pt.rows.reduce((s,r)=>s+r.n,0);if(await put('trials',newId(),{batchId:bid,name:pt.name,date:pt.date,medium:pt.medium,better:pt.better,rows:pt.rows}))toast(`Potproef bewaard: ${pt.rows.length} behandelingen, ${nrep} emmers`)}catch(err){toast('Sjabloon niet gelezen: '+(err.message||err))}t.value=''})()}
+ if(t.dataset.tf==='pick'){const tr=S.trials.find(x=>x.id===t.dataset.id),row=tr?.rows?.find(r=>r.name===t.value);if(row){const P_=$('#rp-'+CSS.escape(tr.id)),D_=$('#rd-'+CSS.escape(tr.id));if(row.product&&row.product!=='–')P_.value=row.product;if(row.dose&&row.dose!=='–')D_.value=row.dose}}
+ if(t.id==='upK'){up.kind=t.value;if(t.value==='bdb'&&up.step<2)up.samples=[{name:'',matrix:'plant',vals:{}}];render()}
+ if(t.id==='upB'){up.batch=t.value;render()}
+ if(t.dataset.sm){up.samples[+t.dataset.sm].matrix=t.value;render()}
+ if(t.id==='u_stage')up.stage=t.value;if(t.id==='u_ver')up.verified=t.checked;
+ if(t.id==='cmpB'){S.cmp=t.value;if(t.value){S.sortK='sim';S.sortD=-1}render()}
+ if(t.dataset.cf){S.cf[t.dataset.cf]=t.type==='checkbox'?t.checked:t.value;render()}
+ });
+main.addEventListener('dragover',e=>{if(e.target.closest('.drop'))e.preventDefault()});
+main.addEventListener('drop',e=>{if(!e.target.closest('.drop'))return;e.preventDefault();const f=e.dataTransfer.files[0];if(f){up.file=f;up.msg='';render()}});
+main.addEventListener('click',async e=>{const t=e.target.closest('button,[data-act],tr.pr,th.sort');if(!t)return;
+ if(t.matches('th.sort')){const k=t.dataset.sort;if(S.sortK===k)S.sortD*=-1;else{S.sortK=k;S.sortD=['code','sim','lutum','om'].includes(k)||CMPP.includes(k)?-1:1}render();return}
+ if(t.matches('tr.pr')){const r=t.dataset.row;openRows.has(r)?openRows.delete(r):openRows.add(r);render();return}
+ if(t.dataset.filter){S.f=t.dataset.filter;render();return}
+ if(t.id==='newB'){$('#newBox').innerHTML=`<div class="card"><b>Nieuwe partij ${h(nextCode())}</b>${batchForm({status:'Intake',outcome:'Niet gestart'})}<div class="row" style="margin-top:10px"><button data-act="createB">Aanmaken</button></div></div>`;return}
+ if(t.id==='upMan'){up.step=2;render();return}if(t.id==='upRead'){autoRead();return}if(t.id==='upSave'){saveUpload();return}
+ if(t.id==='upReset'){up=blankUp();render();return}
+ if(t.id==='addS'){up.samples.push({name:'',matrix:up.samples[0].matrix,vals:{}});render();return}
+ const a=t.dataset.act,id=t.dataset.id;if(!a)return;
+ const g=i=>($('#'+i)?.value||'').trim();
+ if(a==='cfReset'){S.cf={};render()}
+ if(a==='createB'){const f=readBatchForm();const code=nextCode((f.intake||'').slice(0,4)||undefined);if(await put('batches',code,{...f,createdAt:today()})){toast('Aangemaakt: '+code);location.hash='b-'+code}}
+ if(a==='saveB'){const{id:_,...rest}=S.batches.find(x=>x.id===id);if(await put('batches',id,{...rest,...readBatchForm()}))toast('Bewaard')}
+ if(a==='saveRv'){const pub=$('#rvP').checked,old=S.reviews[id]||{};const ok=await put('reviews',id,{status:g('rvS'),date:g('rvD'),by:g('rvB'),advice:g('rvA'),published:pub,updated:pub&&(old.published===false||!old.updated||old.advice!==g('rvA')||old.status!==g('rvS'))?nowIso():(old.updated||'')});
+  if(ok){const ts=[...main.querySelectorAll('.rvT:checked')].map(c=>c.value);if(pub)for(const t of ts)await addAction(id,t,'nortier');toast(pub?'Bewaard en zichtbaar voor Nortier'+(ts.length?' – '+ts.length+' taak/taken verstuurd':''):'Bewaard als concept (Nortier ziet het nog niet'+(ts.length?'; taken worden pas verstuurd als u het zichtbaar maakt':'')+')')}}
+ if(a==='toggleAct'){const x=S.actions.find(y=>y.id===id);if(!x)return;const{id:_,...rest}=x;const done=rest.status!=='done';await put('actions',id,{...rest,status:done?'done':'open',done:done?nowIso():'',doneBy:done?uid||'':''})&&toast(done?'Afgevinkt – de andere kant krijgt een melding':'Terug open gezet')}
+ if(a==='addAct'){const title=g('acT-'+id)||g('acP-'+id);if(await addAction(id,title,t.dataset.to))toast('Taak toegevoegd – de andere kant krijgt een melding')}
+ if(a==='dlPdf'){toast('PDF wordt gemaakt…');try{const pdf=await batchPdf(id);await saveFile(`Rapport_${id}_${today()}.pdf`,pdf)}catch(err){toast('PDF maken mislukt: '+(err.message||err))}}
+ if(a==='dlXlsx')await saveFile(`Partij_${id}_${today()}.xlsx`,batchXlsx(id));
+ if(a==='dlLong')await saveFile(`results_long_${id}_${today()}.xlsx`,longXlsx([id]));
+ if(a==='dlLongAll')await saveFile(`results_long_ALL_Nortier_${today()}.xlsx`,longXlsx(S.batches.map(b=>b.id).sort()));
+ if(a==='potTpl')await saveFile('Sjabloon_potproef_Eco-GenX.xlsx',potTemplate());
+ if(a==='delRv')await del('reviews',id);
+ if(a==='verify'){const{id:_,...rest}=S.analyses.find(y=>y.id===id);await put('analyses',id,{...rest,verified:!rest.verified})}
+ if(a==='delA')await del('analyses',id)&&toast('Verwijderd');
+ if(a==='addTrial'){const lines=g('trT').split(/\r?\n/).map(l=>l.split(/\t|;/).map(s=>s.trim()));if(lines.length<3){toast('Plak een kopregel, de controle en minstens één behandeling');return}
+  const ks=lines[0].slice(1).map(k=>({PAK:'PAH',Olie:'OIL'}[k]||k));const rows=lines.slice(1).filter(l=>l[0]).map(l=>({name:l[0],vals:Object.fromEntries(ks.map((k,i)=>[k,num(l[i+1])]))}));
+  await put('trials',newId(),{batchId:id,name:g('trN')||'Potproef',date:g('trD'),medium:g('trM'),better:g('trB')||'lower',rows})&&toast('Potproef bewaard')}
+ if(a==='saveReco'){const{id:_,...rest}=S.trials.find(x=>x.id===id);const pick=main.querySelector(`[data-tf="pick"][data-id="${CSS.escape(id)}"]`)?.value;
+  await put('trials',id,{...rest,better:g('rb-'+id),...(rest.design==='prepost'?{years:num(g('ry-'+id))||1,horizon:num(g('rh-'+id))||5,date:g('rdt-'+id)}:{}),reco:{pick,product:g('rp-'+id),dose:g('rd-'+id),method:g('rm-'+id),note:g('rn-'+id)}})&&toast('Advies bewaard')}
+ if(a==='delT')await del('trials',id);
+ if(a==='logFor')S.logFor=id;
+ if(a==='addFu'){if(!g('fuD')){toast('Vul een datum in');return}await put('followups',newId(),{batchId:g('fuB'),type:g('fuT'),date:g('fuD'),species:g('fuSp'),additive:g('fuAd'),dosage:g('fuDo'),flow:g('fuFl'),notes:g('fuNo'),by:uid||'',ts:nowIso()})&&toast('Opvolging bewaard')}
+ if(a==='delFu')await del('followups',id);
+ if(a==='addTask'){if(!g('tkD')||!g('tkT')){toast('Vul een datum en een omschrijving in');return}await put('tasks',newId(),{batchId:g('tkB'),due:g('tkD'),title:g('tkT'),done:false})&&toast('Herinnering toegevoegd')}
+ if(a==='taskDone'){const{id:_,...rest}=S.tasks.find(y=>y.id===id);await put('tasks',id,{...rest,done:true})}
+ if(a==='saveNorms'){const o={};document.querySelectorAll('[data-nk]').forEach(i=>{const[k,f]=i.dataset.nk.split('|');const v=num(i.value);if(v!=null)(o[k]=o[k]||{})[f]=v});await put('config','main',{...S.cfg,norms:o})&&toast('Normen bewaard')}
+ if(a==='export')exportXlsx()});
+let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(drawSparks,150)}).observe(document.body);
+$('#bell').addEventListener('click',()=>showModal(true));
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.closest('[data-close]')){$('#modal').hidden=true}if(e.target.closest('[data-act="seen"]'))markSeen()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)$('#modal').hidden=true});
+boot();
+}
+</script>
+</body>
+</html>
